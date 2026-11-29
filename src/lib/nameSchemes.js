@@ -69,13 +69,17 @@ function resolvePart(scheme, part, rng) {
 
 // A `gen:` entry splices in another generator's output ("gen:surM" puts a
 // family name after a given name), so a pattern is written once and reused.
+// A branch's `gloss` lists its parts in English order, for languages that put
+// the adjective last (Porto Forte, "strong harbor": gloss [2, 0]).
 function buildParts(scheme, generator, row, rng, depth = 0) {
   const gen = scheme.generators?.[generator]
   if (!gen?.branches?.length || depth > 4) return []
   const branch = pickBranch(gen.branches, row, rng)
-  return branch.seq.flatMap((part) =>
+  const parts = branch.seq.flatMap((part) =>
     part.startsWith('gen:') ? buildParts(scheme, part.slice(4), row, rng, depth + 1) : [resolvePart(scheme, part, rng)],
   )
+  if (branch.gloss && depth === 0) parts.gloss = branch.gloss.map((i) => parts[i]?.meaning)
+  return parts
 }
 
 // ---------------------------------------------------------------------------
@@ -175,9 +179,11 @@ export function generateNamed(scheme, generator, { row = 0, rng = Math.random } 
     const joined = joinParts(scheme, parts)
     const name = capitalize(joined.text.trim(), scheme.lower)
     // A lone meaning ("city" on an invented name) says nothing worth keeping.
-    const meanings = parts.map((p) => p.meaning).filter(Boolean)
+    const meanings = (parts.gloss ?? parts.map((p) => p.meaning)).filter(Boolean)
     result = { name, meaning: meanings.length > 1 ? meanings.join(' ') : '' }
-    if (!scheme.checks || !(joined.problem ?? wholeProblem(name, scheme.lower))) return result
+    // Gorogora, "mountain mountain": two parts that mean the same thing.
+    const twice = new Set(meanings).size < meanings.length ? 'same meaning twice' : null
+    if (!scheme.checks || !(joined.problem ?? twice ?? wholeProblem(name, scheme.lower))) return result
   }
   return result
 }

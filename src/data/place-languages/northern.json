@@ -4,57 +4,797 @@
   "kind": "region",
   "note": "The Frozen North (Frosthold, the Shattered Wastes, Mölbrotin, Froln). Old Norse and Icelandic: patronymics (-sson, -sdóttir) or a byname, and places fused from a root and a place word (Kaldvík, Jarnborg, Hvítafjall).",
   "parts": {
-    "j": [""],
-    "mod": [
-      { "t": "Frost", "m": "frost" }, { "t": "Kald", "m": "cold" }, { "t": "Hvít", "m": "white" },
-      { "t": "Svart", "m": "black" }, { "t": "Rauð", "m": "red" }, { "t": "Jarn", "m": "iron" },
-      { "t": "Ís", "m": "ice" }, { "t": "Snæ", "m": "snow" }, { "t": "Gull", "m": "gold" },
-      { "t": "Stein", "m": "stone" }, { "t": "Ulf", "m": "wolf" }, { "t": "Hrafn", "m": "raven" },
-      { "t": "Björn", "m": "bear" }, { "t": "Hár", "m": "high" }, { "t": "Gamal", "m": "old" },
-      { "t": "Ný", "m": "new" }, { "t": "Myrk", "m": "dark" }, { "t": "Vind", "m": "wind" },
-      { "t": "Eld", "m": "fire" }, { "t": "Konung", "m": "king's" }, { "t": "Heil", "m": "holy" },
-      { "t": "Dverg", "m": "dwarf's" }, { "t": "Brim", "m": "surf" }, { "t": "Mjö", "m": "narrow" }
+    "j": [
+      ""
     ],
-    "nA": ["Mol", "Frol", "Hok", "Skjal", "Bryn", "Hvar", "Grim", "Sval", "Rang", "Vest", "Aust", "Kol", "Tor", "Ein", "Dag", "Sig"],
-    "nB": ["brotin", "n", "grir", "und", "vald", "rek", "ning", "old", "ast", "eid", "ung", "rin", "aug", "olf", "ir", "ey"],
+    "mod": [
+      {
+        "t": "Frost",
+        "m": "frost"
+      },
+      {
+        "t": "Kald",
+        "m": "cold"
+      },
+      {
+        "t": "Hvít",
+        "m": "white"
+      },
+      {
+        "t": "Svart",
+        "m": "black"
+      },
+      {
+        "t": "Rauð",
+        "m": "red"
+      },
+      {
+        "t": "Jarn",
+        "m": "iron"
+      },
+      {
+        "t": "Ís",
+        "m": "ice"
+      },
+      {
+        "t": "Snæ",
+        "m": "snow"
+      },
+      {
+        "t": "Gull",
+        "m": "gold"
+      },
+      {
+        "t": "Stein",
+        "m": "stone"
+      },
+      {
+        "t": "Ulf",
+        "m": "wolf"
+      },
+      {
+        "t": "Hrafn",
+        "m": "raven"
+      },
+      {
+        "t": "Björn",
+        "m": "bear"
+      },
+      {
+        "t": "Hár",
+        "m": "high"
+      },
+      {
+        "t": "Gamal",
+        "m": "old"
+      },
+      {
+        "t": "Ný",
+        "m": "new"
+      },
+      {
+        "t": "Myrk",
+        "m": "dark"
+      },
+      {
+        "t": "Vind",
+        "m": "wind"
+      },
+      {
+        "t": "Eld",
+        "m": "fire"
+      },
+      {
+        "t": "Konung",
+        "m": "king's"
+      },
+      {
+        "t": "Heil",
+        "m": "holy"
+      },
+      {
+        "t": "Dverg",
+        "m": "dwarf's"
+      },
+      {
+        "t": "Brim",
+        "m": "surf"
+      },
+      {
+        "t": "Mjö",
+        "m": "narrow"
+      }
+    ],
+    "nA": [
+      "Mol",
+      "Frol",
+      "Hok",
+      "Skjal",
+      "Bryn",
+      "Hvar",
+      "Grim",
+      "Sval",
+      "Rang",
+      "Vest",
+      "Aust",
+      "Kol",
+      "Tor",
+      "Ein",
+      "Dag",
+      "Sig"
+    ],
+    "nB": [
+      "brotin",
+      "n",
+      "grir",
+      "und",
+      "vald",
+      "rek",
+      "ning",
+      "old",
+      "ast",
+      "eid",
+      "ung",
+      "rin",
+      "aug",
+      "olf",
+      "ir",
+      "ey"
+    ],
     "gM": [
-      "Ari", "Bjorn", "Einar", "Eirik", "Gunnar", "Halfdan", "Hakon", "Ivar", "Leif", "Ragnar",
-      "Sigurd", "Sven", "Thorvald", "Ulf", "Vidar", "Orm", "Hrafn", "Kol", "Gisli", "Asgeir",
-      "Snorri", "Thorgrim", "Ketil", "Arnbjorn", "Bard", "Egil", "Grim", "Hallvard", "Ottar", "Torstein",
-      "Hjalmar", "Brand", "Steinar", "Ingvar", "Dag", "Frodi", "Geir", "Haldor", "Jorund", "Thoman"
+      "Ari",
+      "Bjorn",
+      "Einar",
+      "Eirik",
+      "Gunnar",
+      "Halfdan",
+      "Hakon",
+      "Ivar",
+      "Leif",
+      "Ragnar",
+      "Sigurd",
+      "Sven",
+      "Thorvald",
+      "Ulf",
+      "Vidar",
+      "Orm",
+      "Hrafn",
+      "Kol",
+      "Gisli",
+      "Asgeir",
+      "Snorri",
+      "Thorgrim",
+      "Ketil",
+      "Arnbjorn",
+      "Bard",
+      "Egil",
+      "Grim",
+      "Hallvard",
+      "Ottar",
+      "Torstein",
+      "Hjalmar",
+      "Brand",
+      "Steinar",
+      "Ingvar",
+      "Dag",
+      "Frodi",
+      "Geir",
+      "Haldor",
+      "Jorund",
+      "Thoman"
     ],
     "gF": [
-      "Astrid", "Bergljot", "Dagny", "Eydis", "Freydis", "Gudrun", "Gunnhild", "Hallgerd", "Helga", "Ingrid",
-      "Jorunn", "Kolfinna", "Ragnhild", "Sigrid", "Solveig", "Thora", "Thorunn", "Tove", "Una", "Vigdis",
-      "Yrsa", "Asa", "Bodil", "Gyda", "Hild", "Ragna", "Signy", "Alfhild", "Brynja", "Edda",
-      "Hervor", "Ingunn", "Ljot", "Svala", "Thordis", "Valdis", "Hrefna", "Aud", "Freya", "Ylva"
+      "Astrid",
+      "Bergljot",
+      "Dagny",
+      "Eydis",
+      "Freydis",
+      "Gudrun",
+      "Gunnhild",
+      "Hallgerd",
+      "Helga",
+      "Ingrid",
+      "Jorunn",
+      "Kolfinna",
+      "Ragnhild",
+      "Sigrid",
+      "Solveig",
+      "Thora",
+      "Thorunn",
+      "Tove",
+      "Una",
+      "Vigdis",
+      "Yrsa",
+      "Asa",
+      "Bodil",
+      "Gyda",
+      "Hild",
+      "Ragna",
+      "Signy",
+      "Alfhild",
+      "Brynja",
+      "Edda",
+      "Hervor",
+      "Ingunn",
+      "Ljot",
+      "Svala",
+      "Thordis",
+      "Valdis",
+      "Hrefna",
+      "Aud",
+      "Freya",
+      "Ylva"
     ],
     "byname": [
-      "Frostbeard", "Ironside", "Halftroll", "Redcloak", "the Quiet", "the Grey", "Skullsplitter", "Longstride",
-      "the Unlucky", "Snowfoot", "the Old", "Fairhair", "Wolfcoat", "the Deep-Minded", "Ravenfeeder", "Coldhand"
+      "Frostbeard",
+      "Ironside",
+      "Halftroll",
+      "Redcloak",
+      "the Quiet",
+      "the Grey",
+      "Skullsplitter",
+      "Longstride",
+      "the Unlucky",
+      "Snowfoot",
+      "the Old",
+      "Fairhair",
+      "Wolfcoat",
+      "the Deep-Minded",
+      "Ravenfeeder",
+      "Coldhand"
     ],
-    "city": ["borg", "stad"], "town": ["by", "garð"], "village": ["bær", "thorp"], "camp": ["búð", "leir"],
-    "hold": ["hold", "virki"], "tower": ["turn", "varða"], "hall": ["höll", "skáli"], "ruin": ["rúst", "tóft"],
-    "market": ["torg", "kaup"], "port": ["höfn", "vík"], "grave": ["haug", "kuml"], "mine": ["náma", "gruf"],
-    "wood": ["skog", "við"], "lake": ["vatn", "sjó"], "river": ["á", "fljót"], "peak": ["fjall", "tind"],
-    "pass": ["skarð", "hlið"], "marsh": ["mýr", "fen"], "sand": ["sand", "eyri"], "shore": ["strönd", "nes"],
-    "isle": ["ey", "holm"], "plain": ["voll", "vang"], "road": ["veg", "gata"], "cave": ["hellir", "gjá"],
-    "deep": ["djúp", "undir"], "vault": ["kista", "hirsla"], "grove": ["lund", "horg"], "gate": ["grind", "port"],
-    "rift": ["sprunga", "rif"], "realm": ["ríki", "veldi"], "land": ["land", "heim"], "march": ["mörk", "jaðar"]
+    "city": [
+      "borg",
+      "stad",
+      "havn",
+      "kaupang"
+    ],
+    "town": [
+      "by",
+      "garð",
+      "havn",
+      "borg",
+      "kaupang"
+    ],
+    "village": [
+      "bær",
+      "thorp",
+      "set"
+    ],
+    "camp": [
+      "búð",
+      "leir"
+    ],
+    "hold": [
+      "hold",
+      "virki"
+    ],
+    "tower": [
+      "turn",
+      "varða"
+    ],
+    "hall": [
+      "höll",
+      "skáli"
+    ],
+    "ruin": [
+      "rúst",
+      "tóft"
+    ],
+    "market": [
+      "torg",
+      "kaup"
+    ],
+    "port": [
+      "höfn",
+      "vík"
+    ],
+    "grave": [
+      "haug",
+      "kuml"
+    ],
+    "mine": [
+      "náma",
+      "gruf"
+    ],
+    "wood": [
+      "skog",
+      "við"
+    ],
+    "lake": [
+      "vatn",
+      "sjó"
+    ],
+    "river": [
+      "á",
+      "fljót"
+    ],
+    "peak": [
+      "fjall",
+      "tind"
+    ],
+    "pass": [
+      "skarð",
+      "hlið"
+    ],
+    "marsh": [
+      "mýr",
+      "fen"
+    ],
+    "sand": [
+      "sand",
+      "eyri"
+    ],
+    "shore": [
+      "strönd",
+      "nes"
+    ],
+    "isle": [
+      "ey",
+      "holm"
+    ],
+    "plain": [
+      "voll",
+      "vang"
+    ],
+    "road": [
+      "veg",
+      "gata"
+    ],
+    "cave": [
+      "hellir",
+      "gjá"
+    ],
+    "deep": [
+      "djúp",
+      "undir"
+    ],
+    "vault": [
+      "kista",
+      "hirsla"
+    ],
+    "grove": [
+      "lund",
+      "horg"
+    ],
+    "gate": [
+      "grind",
+      "port"
+    ],
+    "rift": [
+      "sprunga",
+      "rif"
+    ],
+    "realm": [
+      "ríki",
+      "veldi"
+    ],
+    "land": [
+      "land",
+      "heim"
+    ],
+    "march": [
+      "mörk",
+      "jaðar"
+    ],
+    "pre": [
+      {
+        "t": "Kald",
+        "m": "cold"
+      },
+      {
+        "t": "Svart",
+        "m": "black"
+      },
+      {
+        "t": "Hvit",
+        "m": "white"
+      },
+      {
+        "t": "Raud",
+        "m": "red"
+      },
+      {
+        "t": "Is",
+        "m": "ice"
+      },
+      {
+        "t": "Sno",
+        "m": "snow"
+      },
+      {
+        "t": "Ulf",
+        "m": "wolf"
+      },
+      {
+        "t": "Bjarn",
+        "m": "bear"
+      },
+      {
+        "t": "Ravn",
+        "m": "raven"
+      },
+      {
+        "t": "Orn",
+        "m": "eagle"
+      },
+      {
+        "t": "Ask",
+        "m": "ash-tree"
+      },
+      {
+        "t": "Bjark",
+        "m": "birch"
+      },
+      {
+        "t": "Fur",
+        "m": "pine"
+      },
+      {
+        "t": "Stein",
+        "m": "stone"
+      },
+      {
+        "t": "Sol",
+        "m": "sunny"
+      },
+      {
+        "t": "Lang",
+        "m": "long"
+      },
+      {
+        "t": "Brei",
+        "m": "broad"
+      },
+      {
+        "t": "Djup",
+        "m": "deep"
+      },
+      {
+        "t": "Jarn",
+        "m": "iron"
+      },
+      {
+        "t": "Salt",
+        "m": "salt"
+      },
+      {
+        "t": "Sild",
+        "m": "herring"
+      },
+      {
+        "t": "Hval",
+        "m": "whale"
+      },
+      {
+        "t": "Sel",
+        "m": "seal"
+      },
+      {
+        "t": "Ting",
+        "m": "assembly"
+      },
+      {
+        "t": "Hof",
+        "m": "temple"
+      },
+      {
+        "t": "Kongs",
+        "m": "king's"
+      },
+      {
+        "t": "Hest",
+        "m": "horse"
+      },
+      {
+        "t": "Geit",
+        "m": "goat"
+      },
+      {
+        "t": "Ny",
+        "m": "new"
+      },
+      {
+        "t": "Gaml",
+        "m": "old"
+      },
+      {
+        "t": "Myr",
+        "m": "bog"
+      },
+      {
+        "t": "Vind",
+        "m": "windy"
+      }
+    ],
+    "end": [
+      {
+        "t": "vik",
+        "m": "bay"
+      },
+      {
+        "t": "vik",
+        "m": "bay"
+      },
+      {
+        "t": "vik",
+        "m": "bay"
+      },
+      {
+        "t": "by",
+        "m": "village"
+      },
+      {
+        "t": "by",
+        "m": "village"
+      },
+      {
+        "t": "by",
+        "m": "village"
+      },
+      {
+        "t": "by",
+        "m": "village"
+      },
+      {
+        "t": "heim",
+        "m": "home"
+      },
+      {
+        "t": "heim",
+        "m": "home"
+      },
+      {
+        "t": "heim",
+        "m": "home"
+      },
+      {
+        "t": "fjord",
+        "m": "fjord"
+      },
+      {
+        "t": "fjord",
+        "m": "fjord"
+      },
+      {
+        "t": "stad",
+        "m": "homestead"
+      },
+      {
+        "t": "stad",
+        "m": "homestead"
+      },
+      {
+        "t": "stad",
+        "m": "homestead"
+      },
+      {
+        "t": "nes",
+        "m": "headland"
+      },
+      {
+        "t": "nes",
+        "m": "headland"
+      },
+      {
+        "t": "dal",
+        "m": "valley"
+      },
+      {
+        "t": "dal",
+        "m": "valley"
+      },
+      {
+        "t": "dal",
+        "m": "valley"
+      },
+      {
+        "t": "holm",
+        "m": "islet"
+      },
+      {
+        "t": "gard",
+        "m": "farm"
+      },
+      {
+        "t": "gard",
+        "m": "farm"
+      },
+      {
+        "t": "berg",
+        "m": "mountain"
+      },
+      {
+        "t": "berg",
+        "m": "mountain"
+      },
+      {
+        "t": "vatn",
+        "m": "lake"
+      },
+      {
+        "t": "foss",
+        "m": "waterfall"
+      },
+      {
+        "t": "sund",
+        "m": "strait"
+      },
+      {
+        "t": "oy",
+        "m": "island"
+      },
+      {
+        "t": "tun",
+        "m": "yard"
+      },
+      {
+        "t": "lund",
+        "m": "sacred grove"
+      },
+      {
+        "t": "skog",
+        "m": "forest"
+      },
+      {
+        "t": "bru",
+        "m": "bridge"
+      },
+      {
+        "t": "haug",
+        "m": "burial mound"
+      },
+      {
+        "t": "mark",
+        "m": "borderland"
+      }
+    ]
   },
   "generators": {
     "surM": {
-      "label": "Family name (masc.)", "group": "People",
+      "label": "Family name (masc.)",
+      "group": "People",
       "branches": [
-        { "seq": ["gM", "lit:sson"], "weight": 70 },
-        { "seq": ["byname"], "weight": 30 }
+        {
+          "seq": [
+            "gM",
+            "lit:sson"
+          ],
+          "weight": 70
+        },
+        {
+          "seq": [
+            "byname"
+          ],
+          "weight": 30
+        }
       ]
     },
     "surF": {
-      "label": "Family name (fem.)", "group": "People",
+      "label": "Family name (fem.)",
+      "group": "People",
       "branches": [
-        { "seq": ["gM", "lit:sdóttir"], "weight": 70 },
-        { "seq": ["byname"], "weight": 30 }
+        {
+          "seq": [
+            "gM",
+            "lit:sdóttir"
+          ],
+          "weight": 70
+        },
+        {
+          "seq": [
+            "byname"
+          ],
+          "weight": 30
+        }
+      ]
+    },
+    "city": {
+      "label": "City",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "pre",
+            "city"
+          ],
+          "weight": 40
+        },
+        {
+          "seq": [
+            "pre",
+            "end"
+          ],
+          "weight": 40
+        },
+        {
+          "seq": [
+            "nA",
+            "nB"
+          ],
+          "weight": 20
+        }
+      ]
+    },
+    "town": {
+      "label": "Town",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "pre",
+            "end"
+          ],
+          "weight": 60
+        },
+        {
+          "seq": [
+            "pre",
+            "town"
+          ],
+          "weight": 25
+        },
+        {
+          "seq": [
+            "nA",
+            "nB"
+          ],
+          "weight": 15
+        }
+      ]
+    },
+    "village": {
+      "label": "Village",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "pre",
+            "end"
+          ],
+          "weight": 55
+        },
+        {
+          "seq": [
+            "pre",
+            "village"
+          ],
+          "weight": 35
+        },
+        {
+          "seq": [
+            "nA",
+            "nB"
+          ],
+          "weight": 10
+        }
+      ]
+    },
+    "hamlet": {
+      "label": "Hamlet",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "pre",
+            "end"
+          ],
+          "weight": 50
+        },
+        {
+          "seq": [
+            "pre",
+            "village"
+          ],
+          "weight": 40
+        },
+        {
+          "seq": [
+            "nA",
+            "nB"
+          ],
+          "weight": 10
+        }
       ]
     }
   }

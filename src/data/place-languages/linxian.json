@@ -2,70 +2,614 @@
   "id": "linxian",
   "label": "Linxian",
   "kind": "region",
-  "note": "Linx and its steppe. Mongolian in style: the father's name comes first as a patronymic (Batbayaryn Saran) or a clan name, given names fused from meaningful parts (Altangerel, \"golden light\"), and places named for their look (Khar Gol, Ulaannuur, Tsagaan Uul). Hanimaku, the great city, is an older name and stays a one-off.",
+  "note": "Linx and its steppe. Mongolian in style: the father's name comes first as a patronymic (Batbayaryn Saran) or a clan name, given names fused from meaningful parts (Altangerel, \"golden light\"), and places named for their look in two plain words, a describing word and a feature or settlement word (Khar Gol \"black river\", Tsagan Uul \"white mountain\", Altan Khot \"golden city\"). Hanimaku, the great city, is an older name and stays a one-off. Spelled for reading rather than strict romanization (Ulan, not Ulaan).",
   "parts": {
-    "j": [" ", " ", ""],
-    "mod": [
-      { "t": "Khar", "m": "black" }, { "t": "Tsagaan", "m": "white" }, { "t": "Ulaan", "m": "red" },
-      { "t": "Shar", "m": "yellow" }, { "t": "Khukh", "m": "blue" }, { "t": "Altan", "m": "golden" },
-      { "t": "Mungun", "m": "silver" }, { "t": "Ikh", "m": "great" }, { "t": "Baga", "m": "little" },
-      { "t": "Khuiten", "m": "cold" }, { "t": "Khaluun", "m": "hot" }, { "t": "Shine", "m": "new" },
-      { "t": "Khuuchin", "m": "old" }, { "t": "Ongon", "m": "sacred" }, { "t": "Bayan", "m": "rich" },
-      { "t": "Erdene", "m": "jewel" }, { "t": "Tumur", "m": "iron" }, { "t": "Chuluun", "m": "stone" },
-      { "t": "Chono", "m": "wolf" }, { "t": "Burged", "m": "eagle" }, { "t": "Morin", "m": "horse" },
-      { "t": "Salkhi", "m": "wind" }
+    "j": [
+      " "
     ],
-    "nA": ["Khar", "Ulaan", "Bor", "Tsag", "Ord", "Ong", "Erd", "Bat", "Sel", "Khan", "Tol", "Bul", "Zuun", "Bay", "Dar", "Gal"],
-    "nB": ["khan", "gol", "tai", "baatar", "lig", "nuur", "ten", "bulag", "khot", "sai", "dag", "mur", "gin", "chin", "at", "gom"],
+    "mod": [
+      {
+        "t": "Khar",
+        "m": "black"
+      },
+      {
+        "t": "Tsagan",
+        "m": "white"
+      },
+      {
+        "t": "Ulan",
+        "m": "red"
+      },
+      {
+        "t": "Shar",
+        "m": "yellow"
+      },
+      {
+        "t": "Kuk",
+        "m": "blue"
+      },
+      {
+        "t": "Altan",
+        "m": "golden"
+      },
+      {
+        "t": "Mongon",
+        "m": "silver"
+      },
+      {
+        "t": "Ikh",
+        "m": "great"
+      },
+      {
+        "t": "Baga",
+        "m": "little"
+      },
+      {
+        "t": "Ongon",
+        "m": "sacred"
+      },
+      {
+        "t": "Bayan",
+        "m": "rich"
+      },
+      {
+        "t": "Erdene",
+        "m": "jewel"
+      },
+      {
+        "t": "Temur",
+        "m": "iron"
+      },
+      {
+        "t": "Chulun",
+        "m": "stone"
+      },
+      {
+        "t": "Chono",
+        "m": "wolf"
+      },
+      {
+        "t": "Burged",
+        "m": "eagle"
+      },
+      {
+        "t": "Morin",
+        "m": "horse"
+      },
+      {
+        "t": "Salki",
+        "m": "wind"
+      },
+      {
+        "t": "Tengri",
+        "m": "sky"
+      },
+      {
+        "t": "Saran",
+        "m": "moon"
+      },
+      {
+        "t": "Nar",
+        "m": "sun"
+      }
+    ],
+    "nA": [
+      "Khar",
+      "Ulan",
+      "Bor",
+      "Tsag",
+      "Ord",
+      "Ong",
+      "Erd",
+      "Bat",
+      "Sel",
+      "Tol",
+      "Bul",
+      "Bay",
+      "Dar",
+      "Gal",
+      "Tem",
+      "Nar",
+      "Mer",
+      "Kher",
+      "Sar",
+      "Al"
+    ],
+    "nB": [
+      "khan",
+      "gol",
+      "tai",
+      "bator",
+      "nur",
+      "bulag",
+      "sai",
+      "dag",
+      "mur",
+      "chin",
+      "dai",
+      "tu",
+      "an",
+      "ai",
+      "gai",
+      "ul"
+    ],
     "gM": [
-      "Batbayar", "Ganbold", "Altangerel", "Temujin", "Bold", "Chuluun", "Sukhbaatar", "Tumurbaatar", "Munkhbat", "Erdenebat",
-      "Ganzorig", "Batzorig", "Bayarsaikhan", "Dorj", "Gansukh", "Khurelbaatar", "Naranbaatar", "Ochir", "Purev", "Batmunkh",
-      "Jargal", "Enkhbold", "Tsogt", "Delger", "Sanjaa", "Otgon", "Baatar", "Khuyag", "Zorig", "Mergen",
-      "Tulga", "Arslan", "Chinbat", "Gantulga", "Tamir", "Ulzii", "Altai", "Boldbaatar", "Dash", "Khasar"
+      "Batbayar",
+      "Ganbold",
+      "Altangerel",
+      "Temujin",
+      "Bold",
+      "Chuluun",
+      "Sukhbaatar",
+      "Tumurbaatar",
+      "Munkhbat",
+      "Erdenebat",
+      "Ganzorig",
+      "Batzorig",
+      "Bayarsaikhan",
+      "Dorj",
+      "Gansukh",
+      "Khurelbaatar",
+      "Naranbaatar",
+      "Ochir",
+      "Purev",
+      "Batmunkh",
+      "Jargal",
+      "Enkhbold",
+      "Tsogt",
+      "Delger",
+      "Sanjaa",
+      "Otgon",
+      "Baatar",
+      "Khuyag",
+      "Zorig",
+      "Mergen",
+      "Tulga",
+      "Arslan",
+      "Chinbat",
+      "Gantulga",
+      "Tamir",
+      "Ulzii",
+      "Altai",
+      "Boldbaatar",
+      "Dash",
+      "Khasar"
     ],
     "gF": [
-      "Saran", "Naran", "Oyun", "Khulan", "Tsetseg", "Altantsetseg", "Oyuntsetseg", "Narantuya", "Sarantuya", "Enkhjargal",
-      "Erdenechimeg", "Bolormaa", "Gerelmaa", "Odval", "Tuya", "Delgermaa", "Ariuna", "Bayarmaa", "Undrakh", "Nomin",
-      "Solongo", "Uyanga", "Anu", "Burte", "Temulun", "Altani", "Sarnai", "Tsolmon", "Ulziimaa", "Enkhtuya",
-      "Gerel", "Khongorzul", "Mandukhai", "Navch", "Oyunbileg", "Sarangerel", "Tungalag", "Unur", "Yesui", "Zaya"
+      "Saran",
+      "Naran",
+      "Oyun",
+      "Khulan",
+      "Tsetseg",
+      "Altantsetseg",
+      "Oyuntsetseg",
+      "Narantuya",
+      "Sarantuya",
+      "Enkhjargal",
+      "Erdenechimeg",
+      "Bolormaa",
+      "Gerelmaa",
+      "Odval",
+      "Tuya",
+      "Delgermaa",
+      "Ariuna",
+      "Bayarmaa",
+      "Undrakh",
+      "Nomin",
+      "Solongo",
+      "Uyanga",
+      "Anu",
+      "Burte",
+      "Temulun",
+      "Altani",
+      "Sarnai",
+      "Tsolmon",
+      "Ulziimaa",
+      "Enkhtuya",
+      "Gerel",
+      "Khongorzul",
+      "Mandukhai",
+      "Navch",
+      "Oyunbileg",
+      "Sarangerel",
+      "Tungalag",
+      "Unur",
+      "Yesui",
+      "Zaya"
     ],
     "clan": [
-      "Khoshuud", "Altanuud", "Tsagaanchuud", "Kharachin", "Ulaanchuud", "Shonochin", "Mergeduud", "Burgedchin",
-      "Morinchuud", "Salkhiud", "Chonod", "Tumurchin", "Ongonuud", "Bayanchuud", "Erdeneud", "Galchin"
+      "Khoshuud",
+      "Altanuud",
+      "Tsagaanchuud",
+      "Kharachin",
+      "Ulaanchuud",
+      "Shonochin",
+      "Mergeduud",
+      "Burgedchin",
+      "Morinchuud",
+      "Salkhiud",
+      "Chonod",
+      "Tumurchin",
+      "Ongonuud",
+      "Bayanchuud",
+      "Erdeneud",
+      "Galchin"
     ],
-    "city": ["khot", "balgas"], "town": ["suurin", "khot"], "village": ["ail", "bag"], "camp": ["khuree", "ord"],
-    "hold": ["kherem", "shivee"], "tower": ["tsamkhag", "suvarga"], "hall": ["ord", "ger"], "ruin": ["tuur", "balgas"],
-    "market": ["zakh", "delgur"], "port": ["boomt", "gatsaa"], "grave": ["bulsh", "khirgisuur"], "mine": ["uurkhai", "nukh"],
-    "wood": ["oi", "shugui"], "lake": ["nuur", "bulag"], "river": ["gol", "murun"], "peak": ["uul", "khairkhan"],
-    "pass": ["davaa", "kham"], "marsh": ["namag", "shalbag"], "sand": ["els", "gobi"], "shore": ["ergiin", "khoshuu"],
-    "isle": ["aral", "tolgoi"], "plain": ["tal", "khudoo"], "road": ["zam", "urtuu"], "cave": ["agui", "khongil"],
-    "deep": ["gun", "tungalag"], "vault": ["san", "khuv"], "grove": ["shugui", "tugul"], "gate": ["khaalga", "am"],
-    "rift": ["ankhal", "khavtsal"], "realm": ["uls", "khaganat"], "land": ["nutag", "gazar"], "march": ["khil", "zakh"]
+    "city": [
+      {
+        "t": "Khot",
+        "m": "city"
+      },
+      {
+        "t": "Khot",
+        "m": "city"
+      },
+      {
+        "t": "Balgas",
+        "m": "walled city"
+      }
+    ],
+    "town": [
+      {
+        "t": "Khot",
+        "m": "town"
+      },
+      {
+        "t": "Khot",
+        "m": "town"
+      },
+      {
+        "t": "Suurin",
+        "m": "settlement"
+      }
+    ],
+    "village": [
+      {
+        "t": "Ail",
+        "m": "village"
+      }
+    ],
+    "camp": [
+      "khuree",
+      "ord"
+    ],
+    "hold": [
+      "kherem",
+      "shivee"
+    ],
+    "tower": [
+      "tsamkhag",
+      "suvarga"
+    ],
+    "hall": [
+      "ord",
+      "ger"
+    ],
+    "ruin": [
+      "tuur",
+      "balgas"
+    ],
+    "market": [
+      "zakh",
+      "delgur"
+    ],
+    "port": [
+      "boomt",
+      "gatsaa"
+    ],
+    "grave": [
+      "bulsh",
+      "khirgisuur"
+    ],
+    "mine": [
+      "uurkhai",
+      "nukh"
+    ],
+    "wood": [
+      "oi",
+      "shugui"
+    ],
+    "lake": [
+      {
+        "t": "Nur",
+        "m": "lake"
+      }
+    ],
+    "river": [
+      "gol",
+      "murun"
+    ],
+    "peak": [
+      "uul",
+      "khairkhan"
+    ],
+    "pass": [
+      "davaa",
+      "kham"
+    ],
+    "marsh": [
+      "namag",
+      "shalbag"
+    ],
+    "sand": [
+      "els",
+      "gobi"
+    ],
+    "shore": [
+      "ergiin",
+      "khoshuu"
+    ],
+    "isle": [
+      "aral",
+      "tolgoi"
+    ],
+    "plain": [
+      "tal",
+      "khudoo"
+    ],
+    "road": [
+      "zam",
+      "urtuu"
+    ],
+    "cave": [
+      "agui",
+      "khongil"
+    ],
+    "deep": [
+      "gun",
+      "tungalag"
+    ],
+    "vault": [
+      "san",
+      "khuv"
+    ],
+    "grove": [
+      "shugui",
+      "tugul"
+    ],
+    "gate": [
+      "khaalga",
+      "am"
+    ],
+    "rift": [
+      "ankhal",
+      "khavtsal"
+    ],
+    "realm": [
+      "uls",
+      "khaganat"
+    ],
+    "land": [
+      "nutag",
+      "gazar"
+    ],
+    "march": [
+      "khil",
+      "zakh"
+    ],
+    "feat": [
+      {
+        "t": "Gol",
+        "m": "river"
+      },
+      {
+        "t": "Nur",
+        "m": "lake"
+      },
+      {
+        "t": "Uul",
+        "m": "mountain"
+      },
+      {
+        "t": "Tal",
+        "m": "steppe"
+      },
+      {
+        "t": "Bulag",
+        "m": "spring"
+      },
+      {
+        "t": "Khad",
+        "m": "rock"
+      },
+      {
+        "t": "Els",
+        "m": "dunes"
+      },
+      {
+        "t": "Tolgoi",
+        "m": "hill"
+      },
+      {
+        "t": "Khudag",
+        "m": "well"
+      },
+      {
+        "t": "Us",
+        "m": "water"
+      }
+    ]
   },
   "generators": {
     "fullM": {
-      "label": "Full name (masc.)", "group": "People",
-      "branches": [{ "seq": ["gen:surM", "lit: ", "gM"], "weight": 100 }]
+      "label": "Full name (masc.)",
+      "group": "People",
+      "branches": [
+        {
+          "seq": [
+            "gen:surM",
+            "lit: ",
+            "gM"
+          ],
+          "weight": 100
+        }
+      ]
     },
     "fullF": {
-      "label": "Full name (fem.)", "group": "People",
-      "branches": [{ "seq": ["gen:surF", "lit: ", "gF"], "weight": 100 }]
+      "label": "Full name (fem.)",
+      "group": "People",
+      "branches": [
+        {
+          "seq": [
+            "gen:surF",
+            "lit: ",
+            "gF"
+          ],
+          "weight": 100
+        }
+      ]
     },
     "surM": {
-      "label": "Family name (masc.)", "group": "People",
+      "label": "Family name (masc.)",
+      "group": "People",
       "branches": [
-        { "seq": ["gM", "lit:yn"], "weight": 60 },
-        { "seq": ["gM", "lit:iin"], "weight": 15 },
-        { "seq": ["clan"], "weight": 25 }
+        {
+          "seq": [
+            "gM",
+            "lit:yn"
+          ],
+          "weight": 60
+        },
+        {
+          "seq": [
+            "gM",
+            "lit:iin"
+          ],
+          "weight": 15
+        },
+        {
+          "seq": [
+            "clan"
+          ],
+          "weight": 25
+        }
       ]
     },
     "nomads": {
-      "label": "Nomadic group", "group": "People",
+      "label": "Nomadic group",
+      "group": "People",
       "branches": [
-        { "seq": ["lit:The ", "clan"], "weight": 30 },
-        { "seq": ["nA", "lit:chuud"], "weight": 20 },
-        { "seq": ["person", "lit:'s ", "nomadWord"], "weight": 20 },
-        { "seq": ["lit:The ", "mod", "j", "plain", "lit: ", "nomadWord"], "weight": 30 }
+        {
+          "seq": [
+            "lit:The ",
+            "clan"
+          ],
+          "weight": 30
+        },
+        {
+          "seq": [
+            "nA",
+            "lit:chuud"
+          ],
+          "weight": 20
+        },
+        {
+          "seq": [
+            "person",
+            "lit:'s ",
+            "nomadWord"
+          ],
+          "weight": 20
+        },
+        {
+          "seq": [
+            "lit:The ",
+            "mod",
+            "j",
+            "plain",
+            "lit: ",
+            "nomadWord"
+          ],
+          "weight": 30
+        }
+      ]
+    },
+    "city": {
+      "label": "City",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "city"
+          ],
+          "weight": 55
+        },
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "feat"
+          ],
+          "weight": 45
+        }
+      ]
+    },
+    "town": {
+      "label": "Town",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "town"
+          ],
+          "weight": 40
+        },
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "feat"
+          ],
+          "weight": 60
+        }
+      ]
+    },
+    "village": {
+      "label": "Village",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "village"
+          ],
+          "weight": 40
+        },
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "feat"
+          ],
+          "weight": 60
+        }
+      ]
+    },
+    "hamlet": {
+      "label": "Hamlet",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "village"
+          ],
+          "weight": 35
+        },
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "feat"
+          ],
+          "weight": 65
+        }
       ]
     }
   }

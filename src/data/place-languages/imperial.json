@@ -3,63 +3,948 @@
   "label": "Imperial",
   "kind": "region",
   "note": "The lands beyond Calypso (Larcosis and the Busarian Empire, Vicenia, Palcidia, Miros). Latin and Italian with some Greek: a given name plus a family name in -us or -a, or di plus a place, and two-word places (Alba Silva, Nova Porta) beside invented names like Vicenia and Larcosis.",
-  "lower": ["di", "da"],
+  "lower": [
+    "di",
+    "da"
+  ],
   "parts": {
-    "j": [" "],
-    "mod": [
-      { "t": "Alba", "m": "white" }, { "t": "Nigra", "m": "black" }, { "t": "Rubra", "m": "red" },
-      { "t": "Aurea", "m": "golden" }, { "t": "Argentea", "m": "silver" }, { "t": "Vetera", "m": "old" },
-      { "t": "Nova", "m": "new" }, { "t": "Alta", "m": "high" }, { "t": "Magna", "m": "great" },
-      { "t": "Sancta", "m": "holy" }, { "t": "Aqua", "m": "water" }, { "t": "Solis", "m": "sun's" },
-      { "t": "Luna", "m": "moon" }, { "t": "Stella", "m": "star" }, { "t": "Ferrea", "m": "iron" },
-      { "t": "Regia", "m": "royal" }, { "t": "Umbra", "m": "shadow" }, { "t": "Ignea", "m": "fiery" },
-      { "t": "Tacita", "m": "silent" }, { "t": "Prima", "m": "first" }, { "t": "Ultima", "m": "last" },
-      { "t": "Lucida", "m": "shining" }, { "t": "Gelida", "m": "frozen" }, { "t": "Viridis", "m": "green" }
+    "j": [
+      " "
     ],
-    "nA": ["Vic", "Pal", "Lar", "Mir", "Ser", "Cal", "Ost", "Ver", "Aqu", "Tar", "Cor", "Sal", "Bus", "Lin", "Pis", "Rav"],
-    "nB": ["enia", "cidia", "cosis", "ona", "ium", "entum", "ara", "ica", "ano", "era", "ella", "ossa", "ena", "ia", "ura", "os"],
+    "mod": [
+      {
+        "t": "Alba",
+        "m": "white"
+      },
+      {
+        "t": "Nigra",
+        "m": "black"
+      },
+      {
+        "t": "Rubra",
+        "m": "red"
+      },
+      {
+        "t": "Aurea",
+        "m": "golden"
+      },
+      {
+        "t": "Argentea",
+        "m": "silver"
+      },
+      {
+        "t": "Vetera",
+        "m": "old"
+      },
+      {
+        "t": "Nova",
+        "m": "new"
+      },
+      {
+        "t": "Alta",
+        "m": "high"
+      },
+      {
+        "t": "Magna",
+        "m": "great"
+      },
+      {
+        "t": "Sancta",
+        "m": "holy"
+      },
+      {
+        "t": "Aqua",
+        "m": "water"
+      },
+      {
+        "t": "Solis",
+        "m": "sun's"
+      },
+      {
+        "t": "Luna",
+        "m": "moon"
+      },
+      {
+        "t": "Stella",
+        "m": "star"
+      },
+      {
+        "t": "Ferrea",
+        "m": "iron"
+      },
+      {
+        "t": "Regia",
+        "m": "royal"
+      },
+      {
+        "t": "Umbra",
+        "m": "shadow"
+      },
+      {
+        "t": "Ignea",
+        "m": "fiery"
+      },
+      {
+        "t": "Tacita",
+        "m": "silent"
+      },
+      {
+        "t": "Prima",
+        "m": "first"
+      },
+      {
+        "t": "Ultima",
+        "m": "last"
+      },
+      {
+        "t": "Lucida",
+        "m": "shining"
+      },
+      {
+        "t": "Gelida",
+        "m": "frozen"
+      },
+      {
+        "t": "Viridis",
+        "m": "green"
+      }
+    ],
+    "nA": [
+      "Vic",
+      "Pal",
+      "Lar",
+      "Mir",
+      "Ser",
+      "Cal",
+      "Ost",
+      "Ver",
+      "Aqu",
+      "Tar",
+      "Cor",
+      "Sal",
+      "Bus",
+      "Lin",
+      "Pis",
+      "Rav"
+    ],
+    "nB": [
+      "enia",
+      "cidia",
+      "cosis",
+      "ona",
+      "ium",
+      "entum",
+      "ara",
+      "ica",
+      "ano",
+      "era",
+      "ella",
+      "ossa",
+      "ena",
+      "ia",
+      "ura",
+      "os"
+    ],
     "gM": [
-      "Aurelian", "Cassian", "Decimus", "Flavian", "Gaius", "Lucan", "Marcellus", "Octavian", "Quintus", "Severin",
-      "Tiberius", "Valerian", "Lucius", "Titus", "Cyprian", "Florian", "Adrian", "Julian", "Maximus", "Felix",
-      "Demetrios", "Theodor", "Alexios", "Basil", "Leontios", "Isidore", "Stefanos", "Andronikos", "Anselm", "Benedetto",
-      "Lorenzo", "Matteo", "Orsino", "Silvio", "Tommaso", "Vittorio", "Dario", "Fabrizio", "Nikandros", "Corvin"
+      "Aurelian",
+      "Cassian",
+      "Decimus",
+      "Flavian",
+      "Gaius",
+      "Lucan",
+      "Marcellus",
+      "Octavian",
+      "Quintus",
+      "Severin",
+      "Tiberius",
+      "Valerian",
+      "Lucius",
+      "Titus",
+      "Cyprian",
+      "Florian",
+      "Adrian",
+      "Julian",
+      "Maximus",
+      "Felix",
+      "Demetrios",
+      "Theodor",
+      "Alexios",
+      "Basil",
+      "Leontios",
+      "Isidore",
+      "Stefanos",
+      "Andronikos",
+      "Anselm",
+      "Benedetto",
+      "Lorenzo",
+      "Matteo",
+      "Orsino",
+      "Silvio",
+      "Tommaso",
+      "Vittorio",
+      "Dario",
+      "Fabrizio",
+      "Nikandros",
+      "Corvin"
     ],
     "gF": [
-      "Aurelia", "Cassia", "Livia", "Octavia", "Valeria", "Julia", "Lucia", "Flavia", "Cornelia", "Claudia",
-      "Drusilla", "Marcella", "Severina", "Sabina", "Theodora", "Irene", "Zoe", "Helena", "Eudokia", "Thekla",
-      "Sophia", "Alexia", "Chiara", "Lucrezia", "Serafina", "Vittoria", "Isabetta", "Ginevra", "Allegra", "Paola",
-      "Fiorella", "Bianca", "Domitia", "Antonia", "Junia", "Placidia", "Galla", "Kallista", "Melania", "Ottavia"
+      "Aurelia",
+      "Cassia",
+      "Livia",
+      "Octavia",
+      "Valeria",
+      "Julia",
+      "Lucia",
+      "Flavia",
+      "Cornelia",
+      "Claudia",
+      "Drusilla",
+      "Marcella",
+      "Severina",
+      "Sabina",
+      "Theodora",
+      "Irene",
+      "Zoe",
+      "Helena",
+      "Eudokia",
+      "Thekla",
+      "Sophia",
+      "Alexia",
+      "Chiara",
+      "Lucrezia",
+      "Serafina",
+      "Vittoria",
+      "Isabetta",
+      "Ginevra",
+      "Allegra",
+      "Paola",
+      "Fiorella",
+      "Bianca",
+      "Domitia",
+      "Antonia",
+      "Junia",
+      "Placidia",
+      "Galla",
+      "Kallista",
+      "Melania",
+      "Ottavia"
     ],
     "gensM": [
-      "Aurelius", "Valerius", "Cassius", "Flavius", "Cornelius", "Severus", "Varro", "Lucanus", "Corvinus", "Marcellus",
-      "Tullius", "Albinus", "Petronius", "Vitellius", "Calvus", "Maximian", "Ostorius", "Laurentius", "Doukianos", "Palaiologos"
+      "Aurelius",
+      "Valerius",
+      "Cassius",
+      "Flavius",
+      "Cornelius",
+      "Severus",
+      "Varro",
+      "Lucanus",
+      "Corvinus",
+      "Marcellus",
+      "Tullius",
+      "Albinus",
+      "Petronius",
+      "Vitellius",
+      "Calvus",
+      "Maximian",
+      "Ostorius",
+      "Laurentius",
+      "Doukianos",
+      "Palaiologos"
     ],
     "gensF": [
-      "Aurelia", "Valeria", "Cassia", "Flavia", "Cornelia", "Severa", "Varrona", "Lucana", "Corvina", "Marcella",
-      "Tullia", "Albina", "Petronia", "Vitellia", "Calva", "Maximiana", "Ostoria", "Laurentia", "Doukiana", "Palaiologina"
+      "Aurelia",
+      "Valeria",
+      "Cassia",
+      "Flavia",
+      "Cornelia",
+      "Severa",
+      "Varrona",
+      "Lucana",
+      "Corvina",
+      "Marcella",
+      "Tullia",
+      "Albina",
+      "Petronia",
+      "Vitellia",
+      "Calva",
+      "Maximiana",
+      "Ostoria",
+      "Laurentia",
+      "Doukiana",
+      "Palaiologina"
     ],
-    "city": ["Polis", "Urbs"], "town": ["Vicus", "Oppidum"], "village": ["Villa", "Pagus"], "camp": ["Castra", "Stativa"],
-    "hold": ["Castrum", "Arx"], "tower": ["Turris", "Pharos"], "hall": ["Aula", "Basilica"], "ruin": ["Rudera", "Lapides"],
-    "market": ["Forum", "Agora"], "port": ["Portus", "Limen"], "grave": ["Necropolis", "Sepulcra"], "mine": ["Fodina", "Metalla"],
-    "wood": ["Silva", "Nemus"], "lake": ["Lacus", "Limne"], "river": ["Flumen", "Amnis"], "peak": ["Mons", "Oros"],
-    "pass": ["Fauces", "Saltus"], "marsh": ["Palus", "Helos"], "sand": ["Harena", "Psammos"], "shore": ["Litus", "Akte"],
-    "isle": ["Insula", "Nesos"], "plain": ["Campus", "Pedion"], "road": ["Via", "Odos"], "cave": ["Spelunca", "Antrum"],
-    "deep": ["Abyssus", "Profunda"], "vault": ["Thesaurus", "Arca"], "grove": ["Lucus", "Alsos"], "gate": ["Porta", "Pyle"],
-    "rift": ["Fissura", "Chasma"], "realm": ["Imperium", "Regnum"], "land": ["Terra", "Chora"], "march": ["Limes", "Finis"]
+    "city": [
+      "Polis",
+      "Urbs"
+    ],
+    "town": [
+      "Vicus",
+      "Oppidum"
+    ],
+    "village": [
+      "Villa",
+      "Pagus"
+    ],
+    "camp": [
+      "Castra",
+      "Stativa"
+    ],
+    "hold": [
+      "Castrum",
+      "Arx"
+    ],
+    "tower": [
+      "Turris",
+      "Pharos"
+    ],
+    "hall": [
+      "Aula",
+      "Basilica"
+    ],
+    "ruin": [
+      "Rudera",
+      "Lapides"
+    ],
+    "market": [
+      "Forum",
+      "Agora"
+    ],
+    "port": [
+      "Portus",
+      "Limen"
+    ],
+    "grave": [
+      "Necropolis",
+      "Sepulcra"
+    ],
+    "mine": [
+      "Fodina",
+      "Metalla"
+    ],
+    "wood": [
+      "Silva",
+      "Nemus"
+    ],
+    "lake": [
+      "Lacus",
+      "Limne"
+    ],
+    "river": [
+      "Flumen",
+      "Amnis"
+    ],
+    "peak": [
+      "Mons",
+      "Oros"
+    ],
+    "pass": [
+      "Fauces",
+      "Saltus"
+    ],
+    "marsh": [
+      "Palus",
+      "Helos"
+    ],
+    "sand": [
+      "Harena",
+      "Psammos"
+    ],
+    "shore": [
+      "Litus",
+      "Akte"
+    ],
+    "isle": [
+      "Insula",
+      "Nesos"
+    ],
+    "plain": [
+      "Campus",
+      "Pedion"
+    ],
+    "road": [
+      "Via",
+      "Odos"
+    ],
+    "cave": [
+      "Spelunca",
+      "Antrum"
+    ],
+    "deep": [
+      "Abyssus",
+      "Profunda"
+    ],
+    "vault": [
+      "Thesaurus",
+      "Arca"
+    ],
+    "grove": [
+      "Lucus",
+      "Alsos"
+    ],
+    "gate": [
+      "Porta",
+      "Pyle"
+    ],
+    "rift": [
+      "Fissura",
+      "Chasma"
+    ],
+    "realm": [
+      "Imperium",
+      "Regnum"
+    ],
+    "land": [
+      "Terra",
+      "Chora"
+    ],
+    "march": [
+      "Limes",
+      "Finis"
+    ],
+    "preM": [
+      {
+        "t": "Castel",
+        "m": "castle"
+      },
+      {
+        "t": "Ponte",
+        "m": "bridge"
+      },
+      {
+        "t": "Porto",
+        "m": "harbour"
+      },
+      {
+        "t": "Monte",
+        "m": "mount"
+      },
+      {
+        "t": "Borgo",
+        "m": "village"
+      },
+      {
+        "t": "Campo",
+        "m": "field"
+      },
+      {
+        "t": "Lago",
+        "m": "lake"
+      },
+      {
+        "t": "Bagno",
+        "m": "baths"
+      },
+      {
+        "t": "Mercato",
+        "m": "market"
+      }
+    ],
+    "preF": [
+      {
+        "t": "Villa",
+        "m": "estate"
+      },
+      {
+        "t": "Rocca",
+        "m": "rock-fort"
+      },
+      {
+        "t": "Fonte",
+        "m": "spring"
+      },
+      {
+        "t": "Torre",
+        "m": "tower"
+      },
+      {
+        "t": "Valle",
+        "m": "valley"
+      },
+      {
+        "t": "Ripa",
+        "m": "riverbank"
+      },
+      {
+        "t": "Selva",
+        "m": "forest"
+      },
+      {
+        "t": "Pieve",
+        "m": "parish church"
+      },
+      {
+        "t": "Saline",
+        "m": "salt pans"
+      },
+      {
+        "t": "Cava",
+        "m": "quarry"
+      },
+      {
+        "t": "Palude",
+        "m": "marsh"
+      }
+    ],
+    "adjM": [
+      {
+        "t": "Vecchio",
+        "m": "old"
+      },
+      {
+        "t": "Vecchio",
+        "m": "old"
+      },
+      {
+        "t": "Nuovo",
+        "m": "new"
+      },
+      {
+        "t": "Nuovo",
+        "m": "new"
+      },
+      {
+        "t": "Franco",
+        "m": "free"
+      },
+      {
+        "t": "Rosso",
+        "m": "red"
+      },
+      {
+        "t": "Bianco",
+        "m": "white"
+      },
+      {
+        "t": "Alto",
+        "m": "high"
+      },
+      {
+        "t": "Alto",
+        "m": "high"
+      },
+      {
+        "t": "Scuro",
+        "m": "dark"
+      },
+      {
+        "t": "Fiorito",
+        "m": "flowering"
+      },
+      {
+        "t": "Verde",
+        "m": "green"
+      },
+      {
+        "t": "Lungo",
+        "m": "long"
+      },
+      {
+        "t": "Chiaro",
+        "m": "clear"
+      },
+      {
+        "t": "Secco",
+        "m": "dry"
+      },
+      {
+        "t": "Fondo",
+        "m": "deep"
+      },
+      {
+        "t": "Santo",
+        "m": "holy"
+      },
+      {
+        "t": "Forte",
+        "m": "strong"
+      },
+      {
+        "t": "Lieto",
+        "m": "glad"
+      },
+      {
+        "t": "Sereno",
+        "m": "calm"
+      },
+      {
+        "t": "Dorato",
+        "m": "golden"
+      },
+      {
+        "t": "Freddo",
+        "m": "cold"
+      },
+      {
+        "t": "Ventoso",
+        "m": "windy"
+      }
+    ],
+    "adjF": [
+      {
+        "t": "Vecchia",
+        "m": "old"
+      },
+      {
+        "t": "Vecchia",
+        "m": "old"
+      },
+      {
+        "t": "Nuova",
+        "m": "new"
+      },
+      {
+        "t": "Nuova",
+        "m": "new"
+      },
+      {
+        "t": "Franca",
+        "m": "free"
+      },
+      {
+        "t": "Rossa",
+        "m": "red"
+      },
+      {
+        "t": "Bianca",
+        "m": "white"
+      },
+      {
+        "t": "Alta",
+        "m": "high"
+      },
+      {
+        "t": "Alta",
+        "m": "high"
+      },
+      {
+        "t": "Scura",
+        "m": "dark"
+      },
+      {
+        "t": "Fiorita",
+        "m": "flowering"
+      },
+      {
+        "t": "Verde",
+        "m": "green"
+      },
+      {
+        "t": "Lunga",
+        "m": "long"
+      },
+      {
+        "t": "Chiara",
+        "m": "clear"
+      },
+      {
+        "t": "Secca",
+        "m": "dry"
+      },
+      {
+        "t": "Fonda",
+        "m": "deep"
+      },
+      {
+        "t": "Santa",
+        "m": "holy"
+      },
+      {
+        "t": "Forte",
+        "m": "strong"
+      },
+      {
+        "t": "Lieta",
+        "m": "glad"
+      },
+      {
+        "t": "Serena",
+        "m": "calm"
+      },
+      {
+        "t": "Dorata",
+        "m": "golden"
+      },
+      {
+        "t": "Fredda",
+        "m": "cold"
+      },
+      {
+        "t": "Ventosa",
+        "m": "windy"
+      }
+    ],
+    "est": [
+      {
+        "t": "ano",
+        "m": "estate"
+      },
+      {
+        "t": "ano",
+        "m": "estate"
+      },
+      {
+        "t": "ano",
+        "m": "estate"
+      },
+      {
+        "t": "ago",
+        "m": "estate"
+      }
+    ],
+    "gensStem": [
+      {
+        "t": "Aureli",
+        "m": "Aurelius's"
+      },
+      {
+        "t": "Valeri",
+        "m": "Valerius's"
+      },
+      {
+        "t": "Cassi",
+        "m": "Cassius's"
+      },
+      {
+        "t": "Flavi",
+        "m": "Flavius's"
+      },
+      {
+        "t": "Corneli",
+        "m": "Cornelius's"
+      },
+      {
+        "t": "Tulli",
+        "m": "Tullius's"
+      },
+      {
+        "t": "Petroni",
+        "m": "Petronius's"
+      },
+      {
+        "t": "Vitelli",
+        "m": "Vitellius's"
+      },
+      {
+        "t": "Laurenti",
+        "m": "Laurentius's"
+      },
+      {
+        "t": "Marcell",
+        "m": "Marcellus's"
+      },
+      {
+        "t": "Corvin",
+        "m": "Corvinus's"
+      },
+      {
+        "t": "Albin",
+        "m": "Albinus's"
+      },
+      {
+        "t": "Sever",
+        "m": "Severus's"
+      },
+      {
+        "t": "Ostori",
+        "m": "Ostorius's"
+      },
+      {
+        "t": "Claudi",
+        "m": "Claudius's"
+      },
+      {
+        "t": "Juli",
+        "m": "Julius's"
+      }
+    ]
   },
   "generators": {
     "surM": {
-      "label": "Family name (masc.)", "group": "People",
+      "label": "Family name (masc.)",
+      "group": "People",
       "branches": [
-        { "seq": ["gensM"], "weight": 65 },
-        { "seq": ["lit:di ", "nA", "nB"], "weight": 35 }
+        {
+          "seq": [
+            "gensM"
+          ],
+          "weight": 65
+        },
+        {
+          "seq": [
+            "lit:di ",
+            "nA",
+            "nB"
+          ],
+          "weight": 35
+        }
       ]
     },
     "surF": {
-      "label": "Family name (fem.)", "group": "People",
+      "label": "Family name (fem.)",
+      "group": "People",
       "branches": [
-        { "seq": ["gensF"], "weight": 65 },
-        { "seq": ["lit:di ", "nA", "nB"], "weight": 35 }
+        {
+          "seq": [
+            "gensF"
+          ],
+          "weight": 65
+        },
+        {
+          "seq": [
+            "lit:di ",
+            "nA",
+            "nB"
+          ],
+          "weight": 35
+        }
+      ]
+    },
+    "city": {
+      "label": "City",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "preM",
+            "lit: ",
+            "adjM"
+          ],
+          "weight": 30,
+          "gloss": [
+            2,
+            0
+          ]
+        },
+        {
+          "seq": [
+            "preF",
+            "lit: ",
+            "adjF"
+          ],
+          "weight": 20,
+          "gloss": [
+            2,
+            0
+          ]
+        },
+        {
+          "seq": [
+            "gensStem",
+            "est"
+          ],
+          "weight": 15
+        }
+      ]
+    },
+    "town": {
+      "label": "Town",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "preM",
+            "lit: ",
+            "adjM"
+          ],
+          "weight": 30,
+          "gloss": [
+            2,
+            0
+          ]
+        },
+        {
+          "seq": [
+            "preF",
+            "lit: ",
+            "adjF"
+          ],
+          "weight": 20,
+          "gloss": [
+            2,
+            0
+          ]
+        },
+        {
+          "seq": [
+            "gensStem",
+            "est"
+          ],
+          "weight": 25
+        }
+      ]
+    },
+    "village": {
+      "label": "Village",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "preM",
+            "lit: ",
+            "adjM"
+          ],
+          "weight": 25,
+          "gloss": [
+            2,
+            0
+          ]
+        },
+        {
+          "seq": [
+            "preF",
+            "lit: ",
+            "adjF"
+          ],
+          "weight": 20,
+          "gloss": [
+            2,
+            0
+          ]
+        },
+        {
+          "seq": [
+            "gensStem",
+            "est"
+          ],
+          "weight": 30
+        }
+      ]
+    },
+    "hamlet": {
+      "label": "Hamlet",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "preM",
+            "lit: ",
+            "adjM"
+          ],
+          "weight": 25,
+          "gloss": [
+            2,
+            0
+          ]
+        },
+        {
+          "seq": [
+            "preF",
+            "lit: ",
+            "adjF"
+          ],
+          "weight": 20,
+          "gloss": [
+            2,
+            0
+          ]
+        },
+        {
+          "seq": [
+            "gensStem",
+            "est"
+          ],
+          "weight": 35
+        }
       ]
     }
   }
