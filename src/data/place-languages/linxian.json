@@ -534,7 +534,7 @@
             "lit: ",
             "city"
           ],
-          "weight": 55
+          "weight": 19
         },
         {
           "seq": [
@@ -556,7 +556,7 @@
             "lit: ",
             "town"
           ],
-          "weight": 40
+          "weight": 14
         },
         {
           "seq": [
@@ -578,7 +578,7 @@
             "lit: ",
             "village"
           ],
-          "weight": 40
+          "weight": 14
         },
         {
           "seq": [
@@ -600,7 +600,7 @@
             "lit: ",
             "village"
           ],
-          "weight": 35
+          "weight": 12
         },
         {
           "seq": [

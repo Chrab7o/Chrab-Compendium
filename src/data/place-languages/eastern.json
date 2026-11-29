@@ -729,7 +729,7 @@
             "pre",
             "city"
           ],
-          "weight": 40
+          "weight": 28
         },
         {
           "seq": [
@@ -763,7 +763,7 @@
             "pre",
             "town"
           ],
-          "weight": 25
+          "weight": 18
         },
         {
           "seq": [
@@ -797,7 +797,7 @@
             "pre",
             "village"
           ],
-          "weight": 35
+          "weight": 25
         },
         {
           "seq": [
@@ -831,7 +831,7 @@
             "pre",
             "village"
           ],
-          "weight": 40
+          "weight": 28
         },
         {
           "seq": [

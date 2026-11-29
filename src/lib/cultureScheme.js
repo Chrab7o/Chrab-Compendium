@@ -41,6 +41,8 @@ export function buildCultureScheme(shared, language, people = null) {
     id: `places-${language.id}+${people?.id ?? ''}`,
     elide: Boolean(language.elide),
     lower: language.lower,
+    // Real-word names stay easy to read: no single word past this many letters (Kongskaupang is out).
+    maxWord: language.maxWord ?? (realWords ? 10 : undefined),
     // Reroll names whose pieces meet badly (see nameSchemes.js).
     checks: true,
     meanings: shared.meanings,

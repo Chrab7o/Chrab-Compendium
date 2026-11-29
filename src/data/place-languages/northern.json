@@ -246,15 +246,13 @@
     "city": [
       "borg",
       "stad",
-      "havn",
-      "kaupang"
+      "havn"
     ],
     "town": [
       "by",
-      "garð",
+      "gard",
       "havn",
-      "borg",
-      "kaupang"
+      "borg"
     ],
     "village": [
       "bær",
@@ -397,10 +395,6 @@
       {
         "t": "Is",
         "m": "ice"
-      },
-      {
-        "t": "Sno",
-        "m": "snow"
       },
       {
         "t": "Ulf",
@@ -698,7 +692,7 @@
             "pre",
             "city"
           ],
-          "weight": 40
+          "weight": 14
         },
         {
           "seq": [
@@ -732,7 +726,7 @@
             "pre",
             "town"
           ],
-          "weight": 25
+          "weight": 9
         },
         {
           "seq": [
@@ -759,7 +753,7 @@
             "pre",
             "village"
           ],
-          "weight": 35
+          "weight": 12
         },
         {
           "seq": [
@@ -786,7 +780,7 @@
             "pre",
             "village"
           ],
-          "weight": 40
+          "weight": 14
         },
         {
           "seq": [

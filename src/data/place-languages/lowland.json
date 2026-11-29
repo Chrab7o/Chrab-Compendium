@@ -278,7 +278,10 @@
     ],
     "town": [
       "heim",
-      "wijk"
+      {
+        "t": "hof",
+        "m": "manor"
+      }
     ],
     "village": [
       "dorp",
@@ -286,7 +289,6 @@
       "rode",
       "zele",
       "kerke",
-      "wijk",
       "loo"
     ],
     "camp": [
@@ -551,20 +553,8 @@
         "m": "holy"
       },
       {
-        "t": "Konings",
-        "m": "king's"
-      },
-      {
         "t": "Graven",
         "m": "count's"
-      },
-      {
-        "t": "Bisschops",
-        "m": "bishop's"
-      },
-      {
-        "t": "Honing",
-        "m": "honey"
       },
       {
         "t": "Appel",
@@ -589,8 +579,8 @@
         "m": "dam"
       },
       {
-        "t": "dijk",
-        "m": "dike"
+        "t": "kamp",
+        "m": "field"
       },
       {
         "t": "veen",
@@ -677,8 +667,8 @@
         "m": "home"
       },
       {
-        "t": "wijk",
-        "m": "quarter"
+        "t": "hof",
+        "m": "manor"
       },
       {
         "t": "dorp",
@@ -715,7 +705,7 @@
             "pre",
             "village"
           ],
-          "weight": 30
+          "weight": 11
         },
         {
           "seq": [
@@ -792,7 +782,7 @@
             "pre",
             "city"
           ],
-          "weight": 35
+          "weight": 12
         },
         {
           "seq": [
@@ -800,7 +790,7 @@
             "j",
             "city"
           ],
-          "weight": 20
+          "weight": 7
         }
       ]
     },
@@ -820,7 +810,7 @@
             "pre",
             "town"
           ],
-          "weight": 20
+          "weight": 7
         },
         {
           "seq": [
@@ -828,7 +818,7 @@
             "j",
             "town"
           ],
-          "weight": 15
+          "weight": 5
         }
       ]
     },
@@ -848,7 +838,7 @@
             "pre",
             "village"
           ],
-          "weight": 30
+          "weight": 11
         },
         {
           "seq": [

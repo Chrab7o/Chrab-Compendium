@@ -126,14 +126,14 @@ function seamProblem(left, right) {
 }
 
 /** Problems with the finished name as a whole, or null. */
-function wholeProblem(name, lower) {
+function wholeProblem(name, lower, maxWord = 16) {
   const flat = name.toLowerCase()
   if (BLOCKED.test(flat)) return 'reads as a rude word'
   const words = flat
     .split(/\s+/)
     .map((w) => w.replace(/[^\p{L}'’-]/gu, ''))
     .filter((w) => w.length >= 3 && !SMALL_WORDS.has(w) && !lower?.includes(w))
-  if (words.some((w) => w.replace(/[^\p{L}]/gu, '').length > 16)) return 'too long'
+  if (words.some((w) => w.replace(/[^\p{L}]/gu, '').length > maxWord)) return 'too long'
   // Ivar Ivarsson, Amir ibn Amir, Port Portus.
   for (let i = 0; i < words.length; i++)
     for (let j = i + 1; j < words.length; j++) if (words[j].startsWith(words[i])) return 'word repeated'
@@ -183,7 +183,7 @@ export function generateNamed(scheme, generator, { row = 0, rng = Math.random } 
     result = { name, meaning: meanings.length > 1 ? meanings.join(' ') : '' }
     // Gorogora, "mountain mountain": two parts that mean the same thing.
     const twice = new Set(meanings).size < meanings.length ? 'same meaning twice' : null
-    if (!scheme.checks || !(joined.problem ?? twice ?? wholeProblem(name, scheme.lower))) return result
+    if (!scheme.checks || !(joined.problem ?? twice ?? wholeProblem(name, scheme.lower, scheme.maxWord))) return result
   }
   return result
 }

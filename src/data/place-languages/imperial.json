@@ -685,10 +685,6 @@
       {
         "t": "ano",
         "m": "estate"
-      },
-      {
-        "t": "ago",
-        "m": "estate"
       }
     ],
     "gensStem": [
@@ -709,28 +705,8 @@
         "m": "Flavius's"
       },
       {
-        "t": "Corneli",
-        "m": "Cornelius's"
-      },
-      {
         "t": "Tulli",
         "m": "Tullius's"
-      },
-      {
-        "t": "Petroni",
-        "m": "Petronius's"
-      },
-      {
-        "t": "Vitelli",
-        "m": "Vitellius's"
-      },
-      {
-        "t": "Laurenti",
-        "m": "Laurentius's"
-      },
-      {
-        "t": "Marcell",
-        "m": "Marcellus's"
       },
       {
         "t": "Corvin",
