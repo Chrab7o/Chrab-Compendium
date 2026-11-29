@@ -2875,6 +2875,18 @@ button.tree-label:hover {
   min-height: 50vh;
 }
 
+/* On shorter landscape screens (laptops) the hero + pickers above ate most
+   of the page box, leaving the flex-filled map ~450px tall and, since it
+   keeps its aspect ratio, narrow too. Give it nearly a full screen of its
+   own instead; the page scrolls a little to reach it. Phones skip this —
+   a landscape map there is width-bound, so extra height is just blank. */
+@media (min-width: 700px) {
+  .single-map-page .map-viewport {
+    min-height: 82vh;
+    min-height: 82dvh;
+  }
+}
+
 .world-map-hero {
   position: relative;
   min-height: 200px;
