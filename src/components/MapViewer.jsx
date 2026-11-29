@@ -122,6 +122,12 @@ export default function MapViewer({
   regionsEditable = false,
   drawingPoints = [],
   selectedRegionId,
+  // The region to fly to, when it isn't one of `regions` (an opened
+  // continent isn't drawn while its own regions are); defaults to the
+  // selected one.
+  focusRegion,
+  // Regions that keep a thin border without a hover.
+  outlinedRegionIds,
   selectedMarkerId,
   onMapClick,
   onMarkerClick,
@@ -216,7 +222,7 @@ export default function MapViewer({
     return [height - p.y, p.x]
   }
 
-  const selectedRegion = regions.find((r) => r.id === selectedRegionId)
+  const selectedRegion = focusRegion ?? regions.find((r) => r.id === selectedRegionId)
 
   return (
     <div className="map-viewport" ref={viewportRef}>
@@ -265,6 +271,7 @@ export default function MapViewer({
                 hovered: region.id === hoveredRegionId,
                 alwaysVisible: regionsEditable,
                 hidden: isRepositioning,
+                outlined: outlinedRegionIds?.has(region.id),
               })}
               eventHandlers={{
                 click: () => onRegionClick?.(region),

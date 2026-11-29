@@ -42,11 +42,15 @@ export default function MapWithRegions({ map, onNavigateToMap }) {
   // Layers: a region with a parent (a kingdom inside its continent) only
   // shows once its parent or one of its siblings is selected, so the world
   // view shows continents and zooming into one shows what's inside.
-  const openParentId = selectedRegion ? (selectedRegion.parent_id ?? selectedRegion.id) : null
-  const shownRegions = regions
-    .filter((r) => !r.parent_id || r.parent_id === openParentId)
-    .sort((a, b) => Number(!!a.parent_id) - Number(!!b.parent_id)) // children drawn last, on top
+  // Once a continent is open its own outline goes away and the regions inside
+  // it show thin borders instead; the other continents stay clickable.
   const childrenOf = (id) => regions.filter((r) => r.parent_id === id).sort((a, b) => a.name.localeCompare(b.name))
+  const openParentId = selectedRegion ? (selectedRegion.parent_id ?? selectedRegion.id) : null
+  const openChildren = openParentId ? childrenOf(openParentId) : []
+  const shownRegions = regions
+    .filter((r) => (r.parent_id ? r.parent_id === openParentId : !(r.id === openParentId && openChildren.length)))
+    .sort((a, b) => Number(!!a.parent_id) - Number(!!b.parent_id)) // children drawn last, on top
+  const outlinedRegionIds = new Set(openChildren.map((r) => r.id))
   const byName = (a, b) => a.name.localeCompare(b.name)
   // The dropdown lists top-level regions with their children indented under them.
   const regionOptions = browseRegions
@@ -106,6 +110,8 @@ export default function MapWithRegions({ map, onNavigateToMap }) {
           markers={markers}
           regions={shownRegions}
           selectedRegionId={selectedRegionId}
+          focusRegion={selectedRegion}
+          outlinedRegionIds={outlinedRegionIds}
           onRegionClick={activateRegion}
         />
       </div>
