@@ -6,6 +6,11 @@ export function getMapImageUrl(path) {
   return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl
 }
 
+// The URL template for a map's tile pyramid (maps.tiles), for Leaflet's TileLayer.
+export function getMapTileUrl(tiles) {
+  return `${getMapImageUrl(tiles.path)}/{z}/{x}/{y}.${tiles.ext}`
+}
+
 export async function uploadMapImage(file) {
   const ext = file.name.split('.').pop()
   const path = `${crypto.randomUUID()}.${ext}`

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 import './DMPagesPage.css'
@@ -9,6 +9,14 @@ import './DMPagesPage.css'
 // A page is arbitrary HTML with its own scripts, so it runs in a sandboxed
 // iframe without allow-same-origin: it gets an opaque origin and can't read
 // the site's cookies, storage or Supabase session, or touch this document.
+//
+// A page can still keep saved state (dm_pages.data) by asking this component
+// with postMessage; only messages from the page's own frame count:
+//   page -> site  { type: 'dm-page:ready' }            once it's listening
+//   site -> page  { type: 'dm-page:data', data }       its saved data ({} at first)
+//   page -> site  { type: 'dm-page:save', data }       replace the saved data
+//   site -> page  { type: 'dm-page:saved', ok, error } after each save
+const MAX_DATA = 1_000_000 // characters of JSON a page may save
 
 const formatDate = (iso) => new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
 
@@ -59,19 +67,53 @@ function PageList() {
 function PageView({ slug }) {
   const [page, setPage] = useState(null)
   const [error, setError] = useState(null)
+  const frameRef = useRef(null)
+  const dataRef = useRef({})
+
+  // The save channel (see the top of this file).
+  useEffect(() => {
+    function onMessage(e) {
+      const frame = frameRef.current
+      if (!frame || e.source !== frame.contentWindow || typeof e.data?.type !== 'string') return
+      const reply = (msg) => frame.contentWindow.postMessage(msg, '*')
+      if (e.data.type === 'dm-page:ready') {
+        reply({ type: 'dm-page:data', data: dataRef.current })
+      } else if (e.data.type === 'dm-page:save') {
+        const data = e.data.data
+        const json = data && typeof data === 'object' && !Array.isArray(data) ? JSON.stringify(data) : null
+        if (!json || json.length > MAX_DATA) {
+          reply({ type: 'dm-page:saved', ok: false, error: json ? 'Too much data to save.' : 'Pages save an object.' })
+          return
+        }
+        supabase
+          .from('dm_pages')
+          .update({ data })
+          .eq('slug', slug)
+          .then(({ error: err }) => {
+            if (!err) dataRef.current = data
+            reply({ type: 'dm-page:saved', ok: !err, error: err?.message })
+          })
+      }
+    }
+    addEventListener('message', onMessage)
+    return () => removeEventListener('message', onMessage)
+  }, [slug])
 
   useEffect(() => {
     setPage(null)
     setError(null)
     supabase
       .from('dm_pages')
-      .select('title,html,updated_at')
+      .select('title,html,data,updated_at')
       .eq('slug', slug)
       .maybeSingle()
       .then(({ data, error: err }) => {
         if (err) setError(err.message)
         else if (!data) setError('There’s no page at this address.')
-        else setPage(data)
+        else {
+          dataRef.current = data.data ?? {}
+          setPage(data)
+        }
       })
   }, [slug])
 
@@ -86,6 +128,7 @@ function PageView({ slug }) {
       {page && (
         <iframe
           key={page.updated_at}
+          ref={frameRef}
           className="dmp-frame"
           title={page.title}
           srcDoc={page.html}

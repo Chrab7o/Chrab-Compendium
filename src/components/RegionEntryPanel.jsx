@@ -13,7 +13,10 @@ import EntryCard from './EntryCard'
 // ("Locations" + "Ashfall") that no single folder ever held. On top of the
 // query, the DM can pick specific entries (target.entryIds); they're merged
 // in and sectioned by Type like everything else.
-export default function RegionEntryPanel({ region, target, entries, onClose }) {
+//
+// A region with sub-regions (a continent with its kingdoms) lists them at the
+// top as buttons, and a sub-region links back up to its parent.
+export default function RegionEntryPanel({ region, target, entries, subRegions = [], parentRegion = null, onSelectRegion, onClose }) {
   const { tags, groups } = useTags()
   const { tagQuery, entryIds } = target
   const matched = regionEntries(entries, target)
@@ -48,7 +51,26 @@ export default function RegionEntryPanel({ region, target, entries, onClose }) {
         </button>
       </div>
 
-      {!linksAnything && (
+      {parentRegion && (
+        <button type="button" className="region-panel-up" onClick={() => onSelectRegion?.(parentRegion)}>
+          ← {parentRegion.name}
+        </button>
+      )}
+
+      {subRegions.length > 0 && (
+        <section className="region-panel-group">
+          <h3>In {region.name}</h3>
+          <div className="region-panel-subs">
+            {subRegions.map((r) => (
+              <button key={r.id} type="button" className="secondary" onClick={() => onSelectRegion?.(r)}>
+                {r.name}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {!linksAnything && !subRegions.length && (
         <p className="status-message">This region isn't linked to any entries yet.</p>
       )}
 

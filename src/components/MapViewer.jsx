@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { MapContainer, ImageOverlay, Marker, Polygon, Polyline, Popup, Tooltip, useMap, useMapEvents } from 'react-leaflet'
+import { MapContainer, ImageOverlay, Marker, Polygon, Polyline, Popup, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import { useNavigate } from 'react-router-dom'
 import { markerIcon } from '../lib/markerIcon'
+import { getMapTileUrl } from '../lib/mapStorage'
 import { regionPathOptions } from '../lib/regionStyle'
 
 function ClickCapture({ height, onMapClick }) {
@@ -104,7 +105,14 @@ function RegionFocus({ region, height, bounds, focusRef, onRepositioningChange }
 // Leaflet's CRS.Simple treats the map as a flat plane in pixel units with
 // y increasing upward, while image/DB coordinates have y increasing
 // downward from the top-left — hence the `height - y` flips below.
+//
+// With map.tiles (a pyramid cut by the lab's scripts/map-tiles.mjs from the
+// current image), the image is drawn from tiles so only what's on screen
+// loads; otherwise it's one ImageOverlay of the whole image. The tiles are cut
+// in Leaflet's own pixel space for CRS.Simple (the image spans x 0..width and
+// y -height..0 at zoom 0), so TileLayer needs no custom math.
 export default function MapViewer({
+  map,
   imageUrl,
   width,
   height,
@@ -114,6 +122,7 @@ export default function MapViewer({
   regionsEditable = false,
   drawingPoints = [],
   selectedRegionId,
+  selectedMarkerId,
   onMapClick,
   onMarkerClick,
   onMarkerDragEnd,
@@ -124,6 +133,7 @@ export default function MapViewer({
   // width/height change, not on every render (a new array literal here
   // would otherwise look like a fresh dependency each time).
   const bounds = useMemo(() => [[0, 0], [height, width]], [height, width])
+  const tiles = map?.tiles && map.tiles.image === map.image_path ? map.tiles : null
   const viewportRef = useRef(null)
   const [boxSize, setBoxSize] = useState(null)
   const [hoveredRegionId, setHoveredRegionId] = useState(null)
@@ -217,7 +227,8 @@ export default function MapViewer({
           bounds={bounds}
           maxBounds={bounds}
           maxBoundsViscosity={0.8}
-          minZoom={-4}
+          minZoom={tiles ? tiles.minZoom : -4}
+          maxZoom={tiles ? tiles.maxZoom + 2 : undefined}
           zoomSnap={0.25}
           zoomDelta={0.5}
           style={{ height: '100%', width: '100%', background: '#3a2a18' }}
@@ -228,7 +239,21 @@ export default function MapViewer({
             focusRef={focusRef}
             isRepositioningRef={isRepositioningRef}
           />
-          <ImageOverlay url={imageUrl} bounds={bounds} />
+          {tiles ? (
+            <TileLayer
+              url={getMapTileUrl(tiles)}
+              tileSize={tiles.size}
+              minNativeZoom={tiles.minZoom}
+              maxNativeZoom={tiles.maxZoom}
+              minZoom={tiles.minZoom}
+              maxZoom={tiles.maxZoom + 2}
+              bounds={bounds}
+              noWrap
+              keepBuffer={4}
+            />
+          ) : (
+            <ImageOverlay url={imageUrl} bounds={bounds} />
+          )}
           {(editable || regionsEditable) && <ClickCapture height={height} onMapClick={onMapClick} />}
 
           {regions.map((region) => (
@@ -267,7 +292,7 @@ export default function MapViewer({
             <Marker
               key={marker.id}
               position={toLatLng(marker)}
-              icon={markerIcon(marker.visibility)}
+              icon={markerIcon(marker.visibility, marker.kind, marker.id === selectedMarkerId)}
               draggable={editable}
               eventHandlers={{
                 click: () => handleMarkerClick(marker),
@@ -278,9 +303,7 @@ export default function MapViewer({
               }}
             >
               {!editable && !marker.entry_id && <Popup>{marker.label}</Popup>}
-              <Tooltip direction="top" offset={[0, -34]}>
-                {marker.label}
-              </Tooltip>
+              <Tooltip direction="top">{marker.label}</Tooltip>
             </Marker>
           ))}
 

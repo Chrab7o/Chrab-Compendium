@@ -15,6 +15,9 @@ const emptyForm = {
   visibility: 'public',
   campaign_id: '',
   linked_map_id: '',
+  // A region inside another one (a kingdom in its continent): hidden on the
+  // map until its parent or a sibling is selected. See map_regions.parent_id.
+  parent_id: '',
   linkType: 'none',
   // Per-timeline exceptions to the default (tag_query + entry_ids) - keyed by
   // campaign_id, value is { tag_query, entry_ids }. See region_tag_links.
@@ -114,6 +117,7 @@ export default function MapRegionEditor({ maps, campaigns, entries = [], regionT
       points: region.points,
       campaign_id: region.campaign_id ?? '',
       linked_map_id: region.linked_map_id ?? '',
+      parent_id: region.parent_id ?? '',
       linkType: region.linked_map_id
         ? 'map'
         : query.length > 0 || entryIds.length > 0
@@ -147,6 +151,7 @@ export default function MapRegionEditor({ maps, campaigns, entries = [], regionT
       visibility: form.visibility,
       campaign_id: form.campaign_id || null,
       linked_map_id: linkType === 'map' ? form.linked_map_id || null : null,
+      parent_id: form.parent_id || null,
     }
     const { data: saved, error: saveError } = form.id
       ? await supabase.from('map_regions').update(payload).eq('id', form.id).select().single()
@@ -251,6 +256,7 @@ export default function MapRegionEditor({ maps, campaigns, entries = [], regionT
           </div>
 
           <MapViewer
+            map={map}
             imageUrl={getMapImageUrl(map.image_path)}
             width={map.image_width}
             height={map.image_height}
@@ -333,6 +339,20 @@ export default function MapRegionEditor({ maps, campaigns, entries = [], regionT
                     </select>
                   </label>
                 )}
+                <label>
+                  Inside region
+                  <select value={form.parent_id} onChange={(e) => setForm({ ...form, parent_id: e.target.value })}>
+                    <option value="">None (top level)</option>
+                    {regions
+                      .filter((r) => r.id !== form.id && !r.parent_id)
+                      .sort((a, b) => a.name.localeCompare(b.name))
+                      .map((r) => (
+                        <option key={r.id} value={r.id}>
+                          {r.name}
+                        </option>
+                      ))}
+                  </select>
+                </label>
                 <label>
                   Visibility
                   <select

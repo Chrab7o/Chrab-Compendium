@@ -39,6 +39,20 @@ export default function MapWithRegions({ map, onNavigateToMap }) {
   const selectedRegion = regions.find((r) => r.id === selectedRegionId) ?? null
   const linkedMapRegions = regions.filter((r) => r.linked_map_id)
   const browseRegions = regions.filter((r) => !r.linked_map_id)
+  // Layers: a region with a parent (a kingdom inside its continent) only
+  // shows once its parent or one of its siblings is selected, so the world
+  // view shows continents and zooming into one shows what's inside.
+  const openParentId = selectedRegion ? (selectedRegion.parent_id ?? selectedRegion.id) : null
+  const shownRegions = regions
+    .filter((r) => !r.parent_id || r.parent_id === openParentId)
+    .sort((a, b) => Number(!!a.parent_id) - Number(!!b.parent_id)) // children drawn last, on top
+  const childrenOf = (id) => regions.filter((r) => r.parent_id === id).sort((a, b) => a.name.localeCompare(b.name))
+  const byName = (a, b) => a.name.localeCompare(b.name)
+  // The dropdown lists top-level regions with their children indented under them.
+  const regionOptions = browseRegions
+    .filter((r) => !r.parent_id || !browseRegions.some((p) => p.id === r.parent_id))
+    .sort(byName)
+    .flatMap((r) => [{ region: r, depth: 0 }, ...childrenOf(r.id).map((c) => ({ region: c, depth: 1 }))])
 
   function activateRegion(region) {
     if (region.linked_map_id) onNavigateToMap?.(region.linked_map_id)
@@ -49,8 +63,8 @@ export default function MapWithRegions({ map, onNavigateToMap }) {
     <div className="map-detail-layout">
       <div className="map-detail-main">
         <p className="view-subtitle">
-          Click a marker to jump to its entry, a region to browse it, or a linked region to zoom
-          into its map.
+          Click a marker to jump to its entry, or a region to zoom in and browse it (and the regions
+          inside it).
         </p>
 
         {browseRegions.length > 0 && (
@@ -62,13 +76,11 @@ export default function MapWithRegions({ map, onNavigateToMap }) {
                 onChange={(e) => setSelectedRegionId(e.target.value || null)}
               >
                 <option value="">Choose a region...</option>
-                {[...browseRegions]
-                  .sort((a, b) => a.name.localeCompare(b.name))
-                  .map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.name}
-                    </option>
-                  ))}
+                {regionOptions.map(({ region: r, depth }) => (
+                  <option key={r.id} value={r.id}>
+                    {depth ? `   ${r.name}` : r.name}
+                  </option>
+                ))}
               </select>
             </label>
           </div>
@@ -87,11 +99,12 @@ export default function MapWithRegions({ map, onNavigateToMap }) {
         )}
 
         <MapViewer
+          map={map}
           imageUrl={getMapImageUrl(map.image_path)}
           width={map.image_width}
           height={map.image_height}
           markers={markers}
-          regions={regions}
+          regions={shownRegions}
           selectedRegionId={selectedRegionId}
           onRegionClick={activateRegion}
         />
@@ -102,6 +115,9 @@ export default function MapWithRegions({ map, onNavigateToMap }) {
           region={selectedRegion}
           target={effectiveRegionTarget(selectedRegion, tagLinks, campaignId)}
           entries={entries}
+          subRegions={childrenOf(selectedRegion.id)}
+          parentRegion={regions.find((r) => r.id === selectedRegion.parent_id) ?? null}
+          onSelectRegion={activateRegion}
           onClose={() => setSelectedRegionId(null)}
         />
       )}
