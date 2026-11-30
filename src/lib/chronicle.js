@@ -488,22 +488,20 @@ export function layoutChronicle({ placed, branches, shownBranches, calendar, spa
     const cross = crossOf(p.event.branch_id || null)
     const [x, y] = pt(tOf.get(p), cross)
     // Room for the title: vertical, up to the next lane on the right (or the
-    // edge); horizontal, one step either side. Vertical keeps a margin on the
-    // left of each lane for an age's expand button and span.
-    const room = vertical ? (cross === base + after * laneGap ? crossSize - cross : laneGap) - 40 : L.step - 10
+    // edge); horizontal, one step either side.
+    const room = vertical ? (cross === base + after * laneGap ? crossSize - cross : laneGap) - 28 : L.step - 10
     return { event: p.event, muted: p.muted, part: p.part ?? null, expanded: p.expanded ?? null, x, y, room, year: dateOf(p).year, t: tOf.get(p) }
   })
 
-  // An expanded age is bracketed from its start to its end, just beside its line.
-  const spanOffset = vertical ? -16 : 16
+  // An expanded age is highlighted along its own line, from its start to its end.
   const spans = nodes
     .filter((nd) => nd.part === 'start')
     .map((nd) => {
       const end = nodes.find((o) => o.part === 'end' && o.event.id === nd.event.id)
-      const cross = crossOf(nd.event.branch_id || null) + spanOffset
+      const cross = crossOf(nd.event.branch_id || null)
       const [x1, y1] = pt(nd.t, cross)
       const [x2, y2] = pt(end.t, cross)
-      return { id: nd.event.id, x1, y1, x2, y2 }
+      return { id: nd.event.id, branch_id: nd.event.branch_id || null, x1, y1, x2, y2 }
     })
 
   // Year ticks along an axis: under the drawing when horizontal, down its

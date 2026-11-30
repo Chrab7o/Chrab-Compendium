@@ -22,8 +22,12 @@ function clip(text, max) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text
 }
 
-// Where an age's expand/collapse button sits, beside its node.
-const TOGGLE_AT = { x: -28, y: 0 }
+// The chevron inside an age's node: right when collapsed, down on its start
+// when expanded, up on its end (both mean "collapse").
+function chevron(expanded, part) {
+  if (!expanded) return 'M -2 -4 L 2 0 L -2 4'
+  return part === 'end' ? 'M -4 2 L 0 -2 L 4 2' : 'M -4 -2 L 0 2 L 4 -2'
+}
 
 // What an entry's date reads as under it: an age shows its range, and the
 // closing item of an expanded age just its end.
@@ -35,8 +39,9 @@ function dateLabel(event, part, calendar) {
 // Paints a layout from layoutChronicle (lib/chronicle.js): canon down the
 // middle (or across it, horizontal), each branch on its own lane curving off
 // at its split and back at its rejoin. The layout decides every coordinate.
-// An age is a rounded block with a button that expands it into a bracketed
-// stretch of the line (onToggleAge) or collapses it back to one entry.
+// An age is a round node like an event's, with a chevron in it that expands it
+// into a highlighted stretch of the line (onToggleAge) or collapses it back to
+// one entry.
 export default function ChronicleView({ layout, calendar, branches, selectedId, onSelect, onToggleAge }) {
   const branchById = new Map(branches.map((b) => [b.id, b]))
   const vertical = layout.orientation === 'vertical'
@@ -117,7 +122,15 @@ export default function ChronicleView({ layout, calendar, branches, selectedId, 
         ))}
 
         {layout.spans.map((span) => (
-          <line key={span.id} className="chronicle-age-span" x1={span.x1} y1={span.y1} x2={span.x2} y2={span.y2} />
+          <line
+            key={span.id}
+            className="chronicle-age-span"
+            x1={span.x1}
+            y1={span.y1}
+            x2={span.x2}
+            y2={span.y2}
+            style={branchById.get(span.branch_id)?.color ? { stroke: branchById.get(span.branch_id).color } : undefined}
+          />
         ))}
 
         {layout.nodes.map(({ event, x, y, muted, room, part, expanded }) => {
@@ -147,19 +160,7 @@ export default function ChronicleView({ layout, calendar, branches, selectedId, 
               onClick={() => onSelect(event.id)}
               onKeyDown={(e) => keySelect(e, event.id)}
             >
-              {age ? (
-                <rect
-                  className="chronicle-age-mark"
-                  x={-11}
-                  y={-7}
-                  width={22}
-                  height={14}
-                  rx={4}
-                  style={branch?.color ? { stroke: branch.color } : undefined}
-                />
-              ) : (
-                <circle r={selected ? 9 : 7} style={branch?.color ? { stroke: branch.color } : undefined} />
-              )}
+              {!age && <circle r={selected ? 9 : 7} style={branch?.color ? { stroke: branch.color } : undefined} />}
               <title>{title}</title>
               <text className="chronicle-node-title" {...labels.title}>
                 {clip(title, Math.max(8, Math.floor(room / TITLE_CHAR_PX)))}
@@ -170,7 +171,6 @@ export default function ChronicleView({ layout, calendar, branches, selectedId, 
               {age && (
                 <g
                   className="chronicle-age-toggle"
-                  transform={`translate(${TOGGLE_AT.x} ${TOGGLE_AT.y})`}
                   role="button"
                   tabIndex={0}
                   aria-expanded={Boolean(expanded)}
@@ -188,8 +188,8 @@ export default function ChronicleView({ layout, calendar, branches, selectedId, 
                   }}
                 >
                   <title>{expanded ? 'Collapse this age' : 'Expand this age'}</title>
-                  <circle r={9} />
-                  <path d={expanded ? 'M -4 -2 L 0 2 L 4 -2' : 'M -2 -4 L 2 0 L -2 4'} />
+                  <circle r={selected ? 12 : 10} style={branch?.color ? { stroke: branch.color } : undefined} />
+                  <path d={chevron(expanded, part)} />
                 </g>
               )}
             </g>

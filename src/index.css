@@ -7844,33 +7844,14 @@ button.aw-line-text.is-bad {
   opacity: 0.4;
 }
 
-/* An age: a rounded block instead of a circle, bracketed along the line while
-   it is expanded, with a round button beside it that expands/collapses it. */
-.chronicle-age-mark {
-  fill: var(--surface);
-  stroke: var(--accent-2);
-  stroke-width: 3;
-  transition: fill var(--transition);
-}
-
-.chronicle-node:hover .chronicle-age-mark,
-.chronicle-node:focus-visible .chronicle-age-mark {
-  fill: var(--surface-2);
-}
-
-.chronicle-node.is-selected .chronicle-age-mark {
-  fill: var(--accent-2);
-}
-
-.chronicle-node.is-dm .chronicle-age-mark {
-  stroke-dasharray: 3 2;
-}
-
+/* An age: a round node like an event's with a chevron in it (clicking it
+   expands/collapses), and, while expanded, a soft highlight along its line
+   from start to end. */
 .chronicle-age-span {
-  stroke: var(--accent-2);
-  stroke-width: 4;
+  stroke: var(--accent);
+  stroke-width: 26;
   stroke-linecap: round;
-  opacity: 0.45;
+  opacity: 0.16;
 }
 
 .chronicle-age-toggle {
@@ -7880,8 +7861,9 @@ button.aw-line-text.is-bad {
 
 .chronicle-age-toggle circle {
   fill: var(--surface);
-  stroke: var(--border);
-  stroke-width: 1.5;
+  stroke: var(--accent);
+  stroke-width: 3;
+  transition: fill var(--transition);
 }
 
 .chronicle-age-toggle path {
@@ -7894,8 +7876,20 @@ button.aw-line-text.is-bad {
 
 .chronicle-age-toggle:hover circle,
 .chronicle-age-toggle:focus-visible circle {
-  stroke: var(--accent-2);
   fill: var(--surface-2);
+  stroke-width: 4;
+}
+
+.chronicle-node.is-selected .chronicle-age-toggle circle {
+  fill: var(--accent);
+}
+
+.chronicle-node.is-selected .chronicle-age-toggle path {
+  stroke: var(--on-accent, var(--surface));
+}
+
+.chronicle-node.is-dm .chronicle-age-toggle circle {
+  stroke-dasharray: 3 2;
 }
 
 /* The year of an entry sits a shade darker than the round-number years
