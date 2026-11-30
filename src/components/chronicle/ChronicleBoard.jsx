@@ -4,6 +4,27 @@ import ChronicleEventPanel from './ChronicleEventPanel'
 import ChronicleFilters from './ChronicleFilters'
 import ChronicleView from './ChronicleView'
 
+// Which ages the visitor collapsed, kept in this browser. Remembering the
+// collapsed ones (not the expanded) is what makes a new age start expanded.
+const COLLAPSED_KEY = 'chronicle-collapsed-ages'
+
+function loadCollapsed() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(COLLAPSED_KEY) ?? '[]')
+    return new Set(Array.isArray(ids) ? ids : [])
+  } catch {
+    return new Set()
+  }
+}
+
+function saveCollapsed(ids) {
+  try {
+    localStorage.setItem(COLLAPSED_KEY, JSON.stringify([...ids]))
+  } catch {
+    // Private window or blocked storage: it just won't be remembered.
+  }
+}
+
 const emptyFilters = { regionSelections: {}, hiddenBranchIds: new Set(), canonOnly: false, spacing: 'even' }
 
 // Filters, the line itself and the selected event's panel - the whole
@@ -20,11 +41,22 @@ export default function ChronicleBoard({
   showPanel = true,
 }) {
   const [filters, setFilters] = useState(emptyFilters)
-  // Ages start collapsed, so the line opens as a short overview of the eras.
-  const [expandedAgeIds, setExpandedAgeIds] = useState(() => new Set())
+  // Ages start expanded; the ones the visitor collapsed are remembered.
+  const [collapsedAgeIds, setCollapsedAgeIds] = useState(loadCollapsed)
   const ages = useMemo(() => events.filter(isAge), [events])
+  const expandedAgeIds = useMemo(
+    () => new Set(ages.filter((a) => !collapsedAgeIds.has(a.id)).map((a) => a.id)),
+    [ages, collapsedAgeIds]
+  )
+  function changeCollapsed(update) {
+    setCollapsedAgeIds((prev) => {
+      const next = update(prev)
+      saveCollapsed(next)
+      return next
+    })
+  }
   const toggleAge = (id) =>
-    setExpandedAgeIds((prev) => {
+    changeCollapsed((prev) => {
       const next = new Set(prev)
       if (next.has(id)) next.delete(id)
       else next.add(id)
@@ -61,11 +93,11 @@ export default function ChronicleBoard({
               <button
                 type="button"
                 className="chip"
-                onClick={() => setExpandedAgeIds(new Set(ages.map((a) => a.id)))}
+                onClick={() => changeCollapsed(() => new Set())}
               >
                 Expand all
               </button>
-              <button type="button" className="chip" onClick={() => setExpandedAgeIds(new Set())}>
+              <button type="button" className="chip" onClick={() => changeCollapsed(() => new Set(ages.map((a) => a.id)))}>
                 Collapse all
               </button>
             </div>
