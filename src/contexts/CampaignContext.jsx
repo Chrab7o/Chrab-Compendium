@@ -4,6 +4,7 @@ import { useAuth } from './AuthContext'
 
 const STORAGE_KEY = 'chrab-corner-campaign-id'
 const WORLD_STORAGE_KEY = 'chrab-corner-world-id'
+const TIMELINE_STORAGE_KEY = 'chrab-corner-timeline-id'
 const CampaignContext = createContext(null)
 
 // Tracks the visitor's whole browsing session scope, not just campaign —
@@ -16,6 +17,10 @@ export function CampaignProvider({ children }) {
   const { session, isPlayer } = useAuth()
   const [campaigns, setCampaigns] = useState([])
   const [worlds, setWorlds] = useState([])
+  const [timelines, setTimelines] = useState([])
+  const [timelineId, setTimelineIdState] = useState(
+    () => localStorage.getItem(TIMELINE_STORAGE_KEY) ?? ''
+  )
   const [campaignId, setCampaignIdState] = useState(() => localStorage.getItem(STORAGE_KEY) ?? '')
   const [worldId, setWorldIdState] = useState(() => localStorage.getItem(WORLD_STORAGE_KEY) ?? '')
   const autoApplyTried = useRef(false)
@@ -24,8 +29,16 @@ export function CampaignProvider({ children }) {
   const firstVisit = useRef(localStorage.getItem(WORLD_STORAGE_KEY) === null)
 
   const reload = useCallback(async () => {
-    const { data } = await supabase.from('campaigns').select('*').order('name', { ascending: true })
+    const [{ data }, { data: timelineRows }] = await Promise.all([
+      supabase.from('campaigns').select('*').order('name', { ascending: true }),
+      supabase
+        .from('timelines')
+        .select('*')
+        .order('sort_order', { ascending: true })
+        .order('name', { ascending: true }),
+    ])
     setCampaigns(data ?? [])
+    setTimelines(timelineRows ?? [])
   }, [])
 
   useEffect(() => {
@@ -56,6 +69,23 @@ export function CampaignProvider({ children }) {
       }
       return prevCampaignId
     })
+    setTimelineIdState((prevTimelineId) => {
+      const prevTimeline = timelines.find((t) => t.id === prevTimelineId)
+      if (prevTimeline && prevTimeline.world_id !== id) {
+        localStorage.removeItem(TIMELINE_STORAGE_KEY)
+        return ''
+      }
+      return prevTimelineId
+    })
+  }
+
+  // The world page's era: which maps it offers. Independent of the campaign,
+  // except that picking a campaign narrows which timelines make sense (see
+  // WorldMapPage). '' means all of the world's maps.
+  function setTimelineId(id) {
+    setTimelineIdState(id)
+    if (id) localStorage.setItem(TIMELINE_STORAGE_KEY, id)
+    else localStorage.removeItem(TIMELINE_STORAGE_KEY)
   }
 
   // First visit: start in Alva rather than no world at all. Skipped if
@@ -104,12 +134,17 @@ export function CampaignProvider({ children }) {
     [campaigns, campaignId]
   )
   const world = useMemo(() => worlds.find((w) => w.id === worldId) ?? null, [worlds, worldId])
+  const timeline = useMemo(
+    () => timelines.find((t) => t.id === timelineId) ?? null,
+    [timelines, timelineId]
+  )
 
   // Selected campaign/world may not exist yet on first load (still
   // fetching) or may have been deleted — fall back to "All"/none rather
   // than filtering on a dead id.
   const effectiveCampaignId = campaign ? campaignId : ''
   const effectiveWorldId = world ? worldId : ''
+  const effectiveTimelineId = timeline ? timelineId : ''
 
   return (
     <CampaignContext.Provider
@@ -122,6 +157,10 @@ export function CampaignProvider({ children }) {
         worldId: effectiveWorldId,
         world,
         setWorldId,
+        timelines,
+        timelineId: effectiveTimelineId,
+        timeline,
+        setTimelineId,
         reload,
       }}
     >

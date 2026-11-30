@@ -148,7 +148,7 @@ export default function Nav() {
                 <select
                   value={campaignId}
                   onChange={(e) => setCampaignId(e.target.value)}
-                  aria-label="Active timeline"
+                  aria-label="Active campaign"
                 >
                   <option value="">All campaigns</option>
                   {worldCampaigns.map((c) => (

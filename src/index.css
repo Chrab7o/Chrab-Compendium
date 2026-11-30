@@ -9167,3 +9167,65 @@ button.campaign-home-card:hover {
   color: var(--text-muted);
   font-size: var(--text-sm);
 }
+
+/* World page: Campaign and Timeline pickers side by side (stacked on a
+   phone), then the timeline's maps as tabs above the map. */
+.world-scope-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.world-scope-pickers label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 220px;
+  max-width: 320px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.world-map-tabs {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+}
+
+/* DM timeline editor: the ordered map list and campaign checkboxes. */
+.timeline-fieldset {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.timeline-fieldset legend {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 0 0.35rem;
+}
+
+.timeline-map-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.timeline-map-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dm-form .timeline-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}

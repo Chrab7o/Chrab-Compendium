@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 import { useMaps } from '../hooks/useMaps'
@@ -12,7 +12,8 @@ import { useCampaignHomes } from '../hooks/useCampaignHomes'
 
 export default function WorldMapPage() {
   const { slug } = useParams()
-  const { campaigns, campaignId, setCampaignId, setWorldId } = useCampaignContext()
+  const { campaigns, campaignId, setCampaignId, setWorldId, timelines, timelineId, setTimelineId } =
+    useCampaignContext()
   const [world, setWorld] = useState(null)
   const [loading, setLoading] = useState(true)
   const [mapId, setMapId] = useState('')
@@ -64,22 +65,47 @@ export default function WorldMapPage() {
 
   const { maps, loading: mapsLoading } = useMaps({ worldId: world?.id })
 
-  // The map to land on: the selected timeline's default map if it has one
-  // in this world, otherwise the world's first map by name (its
-  // primary/overview map). Getting to any other map (e.g. a continent
-  // within it) happens by clicking a linked region on the current map.
-  const timelineMapId = worldCampaigns.find((c) => c.id === effectiveCampaignId)?.default_map_id
-  const landingMapId = maps.some((m) => m.id === timelineMapId)
-    ? timelineMapId
-    : [...maps].sort((a, b) => a.name.localeCompare(b.name))[0]?.id
+  // Timelines are the world's eras, each with its own maps. Picking a
+  // campaign narrows the timeline picker to the ones it's played in; with no
+  // campaign picked, every timeline in the world is offered.
+  const worldTimelines = world ? timelines.filter((t) => t.world_id === world.id) : []
+  const timelineOptions = effectiveCampaignId
+    ? worldTimelines.filter((t) => (t.campaign_ids ?? []).includes(effectiveCampaignId))
+    : worldTimelines
+  const activeTimeline = timelineOptions.find((t) => t.id === timelineId) ?? null
 
-  // Picking a timeline jumps to its landing map, even from a sub-map —
+  // Switching to a campaign that isn't played in the current timeline moves
+  // to the campaign's first timeline, as does a remembered timeline that
+  // doesn't fit the campaign. Choosing "All timelines" by hand is left alone.
+  // Waits until timelines have loaded.
+  const lastCampaignId = useRef(null)
+  useEffect(() => {
+    if (worldTimelines.length === 0) return
+    const campaignChanged =
+      lastCampaignId.current !== null && lastCampaignId.current !== effectiveCampaignId
+    lastCampaignId.current = effectiveCampaignId
+    if (!effectiveCampaignId || activeTimeline) return
+    if (campaignChanged || timelineId) setTimelineId(timelineOptions[0]?.id ?? '')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [effectiveCampaignId, activeTimeline?.id, timelineId, worldTimelines.length])
+
+  // The maps on offer: the timeline's, in its order (the first is where it
+  // opens), or every map in the world by name when no timeline is picked.
+  const mapsById = new Map(maps.map((m) => [m.id, m]))
+  const timelineMaps = activeTimeline
+    ? (activeTimeline.map_ids ?? []).map((id) => mapsById.get(id)).filter(Boolean)
+    : []
+  const offeredMaps = timelineMaps.length > 0 ? timelineMaps : maps
+  const landingMapId = offeredMaps[0]?.id
+
+  // Picking a timeline jumps to its first map, even from a sub-map —
   // switching timelines is a fresh start.
   useEffect(() => {
     if (landingMapId) setMapId(landingMapId)
-  }, [effectiveCampaignId, landingMapId])
+  }, [activeTimeline?.id, landingMapId])
 
-  // Fallback for a missing/stale mapId (e.g. first load).
+  // Fallback for a missing/stale mapId (e.g. first load). Any map in the
+  // world is fine: a linked region can lead to one outside the timeline.
   useEffect(() => {
     if (landingMapId && !maps.some((m) => m.id === mapId)) setMapId(landingMapId)
   }, [maps, mapId, landingMapId])
@@ -123,23 +149,42 @@ export default function WorldMapPage() {
         </div>
       )}
 
-      {worldCampaigns.length > 0 && (
-        <div className="map-picker">
-          <label>
-            Timeline
-            <select
-              value={effectiveCampaignId}
-              onChange={(e) => setCampaignId(e.target.value)}
-              aria-label="Filter by timeline"
-            >
-              <option value="">All timelines</option>
-              {worldCampaigns.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </label>
+      {(worldCampaigns.length > 0 || worldTimelines.length > 0) && (
+        <div className="world-scope-pickers">
+          {worldCampaigns.length > 0 && (
+            <label>
+              Campaign
+              <select
+                value={effectiveCampaignId}
+                onChange={(e) => setCampaignId(e.target.value)}
+                aria-label="Filter by campaign"
+              >
+                <option value="">All campaigns</option>
+                {worldCampaigns.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {timelineOptions.length > 0 && (
+            <label>
+              Timeline
+              <select
+                value={activeTimeline?.id ?? ''}
+                onChange={(e) => setTimelineId(e.target.value)}
+                aria-label="Filter by timeline"
+              >
+                <option value="">All timelines</option>
+                {timelineOptions.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </div>
       )}
 
@@ -176,6 +221,21 @@ export default function WorldMapPage() {
             </>
           )}
         </p>
+      )}
+
+      {offeredMaps.length > 1 && (
+        <nav className="character-hub-tabs world-map-tabs" aria-label="Maps">
+          {offeredMaps.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className={m.id === mapId ? 'active' : ''}
+              onClick={() => setMapId(m.id)}
+            >
+              {m.name}
+            </button>
+          ))}
+        </nav>
       )}
 
       {activeMap && (

@@ -364,12 +364,12 @@ export default function MapRegionEditor({ maps, campaigns, entries = [], regionT
                   </select>
                 </label>
                 <label>
-                  Timeline
+                  Campaign
                   <select
                     value={form.campaign_id}
                     onChange={(e) => setForm({ ...form, campaign_id: e.target.value })}
                   >
-                    <option value="">General (all timelines)</option>
+                    <option value="">General (all campaigns)</option>
                     {mapCampaigns.map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.name}
@@ -382,9 +382,9 @@ export default function MapRegionEditor({ maps, campaigns, entries = [], regionT
               {linkType === 'tags' && mapCampaigns.length > 0 && (
                 <div className="region-tag-overrides">
                   <p className="map-edit-hint">
-                    Same shape, different destination per timeline — pick tags or entries
-                    here to replace the default above (both parts) for that one timeline
-                    only. Leave a timeline empty to use the default.
+                    Same shape, different destination per campaign — pick tags or entries
+                    here to replace the default above (both parts) for that one campaign
+                    only. Leave a campaign empty to use the default.
                   </p>
                   {mapCampaigns.map((c) => {
                     const o = form.overrides[c.id] ?? { tag_query: [], entry_ids: [] }

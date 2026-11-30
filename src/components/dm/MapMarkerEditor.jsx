@@ -191,12 +191,12 @@ export default function MapMarkerEditor({ maps, entries, campaigns }) {
                   </select>
                 </label>
                 <label>
-                  Timeline
+                  Campaign
                   <select
                     value={form.campaign_id}
                     onChange={(e) => setForm({ ...form, campaign_id: e.target.value })}
                   >
-                    <option value="">General (all timelines)</option>
+                    <option value="">General (all campaigns)</option>
                     {mapCampaigns.map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.name}
