@@ -7844,9 +7844,68 @@ button.aw-line-text.is-bad {
   opacity: 0.4;
 }
 
-.chronicle-date-mark {
-  stroke: var(--text);
+/* An age: a rounded block instead of a circle, bracketed along the line while
+   it is expanded, with a round button beside it that expands/collapses it. */
+.chronicle-age-mark {
+  fill: var(--surface);
+  stroke: var(--accent-2);
   stroke-width: 3;
+  transition: fill var(--transition);
+}
+
+.chronicle-node:hover .chronicle-age-mark,
+.chronicle-node:focus-visible .chronicle-age-mark {
+  fill: var(--surface-2);
+}
+
+.chronicle-node.is-selected .chronicle-age-mark {
+  fill: var(--accent-2);
+}
+
+.chronicle-node.is-dm .chronicle-age-mark {
+  stroke-dasharray: 3 2;
+}
+
+.chronicle-age-span {
+  stroke: var(--accent-2);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+.chronicle-age-toggle {
+  cursor: pointer;
+  outline: none;
+}
+
+.chronicle-age-toggle circle {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.chronicle-age-toggle path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chronicle-age-toggle:hover circle,
+.chronicle-age-toggle:focus-visible circle {
+  stroke: var(--accent-2);
+  fill: var(--surface-2);
+}
+
+/* The year of an entry sits a shade darker than the round-number years
+   between them on a to-scale line. */
+.chronicle-tick.is-entry text {
+  fill: var(--text);
+}
+
+.chronicle-tick.is-entry line {
+  stroke: var(--text-muted);
 }
 
 .chronicle-node-title {
@@ -7929,6 +7988,20 @@ button.aw-line-text.is-bad {
   border-radius: 50%;
   border: 1px solid var(--border);
   flex-shrink: 0;
+}
+
+.chronicle-date-fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.chronicle-date-fields > legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  color: var(--text-muted);
 }
 
 .chronicle-list-date {
@@ -9187,11 +9260,6 @@ button.campaign-home-card:hover {
   font-size: 0.9rem;
 }
 
-.world-map-tabs {
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-}
-
 /* DM timeline editor: the ordered map list and campaign checkboxes. */
 .timeline-fieldset {
   border: 1px solid var(--border);
@@ -9228,4 +9296,46 @@ button.campaign-home-card:hover {
   flex-direction: row;
   align-items: center;
   gap: 0.5rem;
+}
+
+/* DM map regions: copying regions over from another map. */
+.copy-regions {
+  margin: 0.75rem 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.copy-regions summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.copy-regions[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.copy-regions-list {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.copy-regions-list label,
+.copy-regions-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.copy-regions-option {
+  margin: 0.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
 }

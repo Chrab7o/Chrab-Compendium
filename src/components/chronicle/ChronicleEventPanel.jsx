@@ -1,6 +1,6 @@
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { formatDate } from '../../lib/chronicle'
+import { formatDateRange } from '../../lib/chronicle'
 import EntryCard from '../EntryCard'
 
 // The selected event: its date, which line it's on, what happened, and the
@@ -14,7 +14,7 @@ export default function ChronicleEventPanel({ event, calendar, branches, entries
     <aside className="region-panel chronicle-panel" aria-label={event.title}>
       <div className="region-panel-header">
         <div>
-          <p className="chronicle-panel-date">{formatDate(event, calendar)}</p>
+          <p className="chronicle-panel-date">{formatDateRange(event, calendar)}</p>
           <h2>{event.title}</h2>
         </div>
         <button type="button" className="icon-button" onClick={onClose} aria-label="Close">
@@ -28,6 +28,7 @@ export default function ChronicleEventPanel({ event, calendar, branches, entries
         >
           {branch ? branch.name : 'Canon'}
         </span>
+        {event.kind === 'age' && <span className="badge">Age</span>}
         {event.visibility === 'dm' && <span className="badge badge-dm">DM only</span>}
       </div>
       {forks.length > 0 && <p className="status-message">Splits off: {forks.map((b) => b.name).join(', ')}</p>}

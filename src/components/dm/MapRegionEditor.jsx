@@ -5,6 +5,7 @@ import { getMapImageUrl } from '../../lib/mapStorage'
 import MapViewer from '../MapViewer'
 import TagQueryPicker from './TagQueryPicker'
 import EntryListPicker from './EntryListPicker'
+import CopyRegionsPanel from './CopyRegionsPanel'
 
 const emptyForm = {
   id: null,
@@ -46,6 +47,22 @@ export default function MapRegionEditor({ maps, campaigns, entries = [], regionT
   // that has no tags yet would immediately re-derive back to "none" and the
   // tag picker would never appear at all.
   const linkType = form?.linkType ?? 'none'
+
+  // Leaflet hands a click to the shape drawn last, so regions inside another
+  // one are drawn after their parent: otherwise the parent sits on top and
+  // its kingdoms can't be clicked. The list beside the map reaches a parent
+  // its children cover completely.
+  const regionIds = new Set(regions.map((r) => r.id))
+  const isChild = (r) => !!r.parent_id && regionIds.has(r.parent_id)
+  const drawOrder = [...regions].sort((a, b) => Number(isChild(a)) - Number(isChild(b)))
+  const byName = (a, b) => a.name.localeCompare(b.name)
+  const regionChoices = regions
+    .filter((r) => !isChild(r))
+    .sort(byName)
+    .flatMap((r) => [
+      { r, label: r.name },
+      ...regions.filter((c) => c.parent_id === r.id).sort(byName).map((c) => ({ r: c, label: `— ${c.name}` })),
+    ])
 
   // The form sits below the map, often off screen — bring it into view and
   // focus Name whenever a region is opened (a new one after "Done", or an
@@ -255,13 +272,49 @@ export default function MapRegionEditor({ maps, campaigns, entries = [], regionT
             )}
           </div>
 
+          {!drawing && (
+            <CopyRegionsPanel
+              key={map.id}
+              map={map}
+              maps={maps}
+              campaigns={campaigns}
+              targetRegions={regions}
+              onCopied={() => {
+                reload()
+                onChange?.()
+              }}
+            />
+          )}
+
+          {!drawing && regionChoices.length > 0 && (
+            <div className="map-picker">
+              <label>
+                Or pick a region to edit
+                <select
+                  value={form?.id ?? ''}
+                  onChange={(e) => {
+                    const r = regions.find((x) => x.id === e.target.value)
+                    if (r) handleRegionClick(r)
+                  }}
+                >
+                  <option value="">Choose a region...</option>
+                  {regionChoices.map(({ r, label }) => (
+                    <option key={r.id} value={r.id}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+
           <MapViewer
             map={map}
             imageUrl={getMapImageUrl(map.image_path)}
             width={map.image_width}
             height={map.image_height}
             markers={[]}
-            regions={regions}
+            regions={drawOrder}
             // Always on in the editor: keeps every saved outline visible (not
             // just on hover) and keeps a just-drawn shape on screen while its
             // form is open. Map clicks outside drawing are ignored anyway.

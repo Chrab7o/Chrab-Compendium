@@ -4,7 +4,7 @@ import { supabase } from '../../lib/supabaseClient'
 import { useCampaignContext } from '../../contexts/CampaignContext'
 import { useWorlds } from '../../hooks/useWorlds'
 import { useChronicle } from '../../hooks/useChronicle'
-import { formatDate, sortEvents } from '../../lib/chronicle'
+import { formatDateRange, sortEvents } from '../../lib/chronicle'
 import ChronicleBoard from '../../components/chronicle/ChronicleBoard'
 import CalendarEditor from '../../components/dm/chronicle/CalendarEditor'
 import EventEditor, { emptyEvent } from '../../components/dm/chronicle/EventEditor'
@@ -178,9 +178,9 @@ export default function DMChroniclePage() {
                 <button
                   type="button"
                   className="secondary"
-                  onClick={() => setEditing({ kind: 'event', value: { ...emptyEvent, kind: 'date' } })}
+                  onClick={() => setEditing({ kind: 'event', value: { ...emptyEvent, kind: 'age' } })}
                 >
-                  + Date marker
+                  + Age
                 </button>
               </div>
             </div>
@@ -188,9 +188,9 @@ export default function DMChroniclePage() {
             <ul className="dm-list">
               {sorted.map((ev) => (
                 <li key={ev.id} className={editing?.value?.id === ev.id ? 'is-editing' : undefined}>
-                  <span className="dm-list-meta chronicle-list-date">{formatDate(ev, calendar)}</span>
+                  <span className="dm-list-meta chronicle-list-date">{formatDateRange(ev, calendar)}</span>
                   <span>{ev.title}</span>
-                  {ev.kind === 'date' && <span className="badge">Date</span>}
+                  {ev.kind === 'age' && <span className="badge">Age</span>}
                   {ev.visibility === 'dm' && <span className="badge badge-dm">DM only</span>}
                   <span className="dm-list-meta">{branchName(ev.branch_id)}</span>
                   <div className="dm-list-actions">

@@ -13,6 +13,9 @@ export const emptyEvent = {
   year: 0,
   month: null,
   day: null,
+  end_year: null,
+  end_month: null,
+  end_day: null,
   branch_id: null,
   tags: [],
   campaign_id: null,
@@ -21,33 +24,126 @@ export const emptyEvent = {
 
 const numberOrNull = (v) => (v === '' || v === null || v === undefined ? null : Number(v))
 
-// One event or date marker. A "date" is just a labelled point on the line;
-// an "event" has a summary and can link to entries. Links are rewritten
-// wholesale on save - there are only ever a handful per event.
+// An age ends before it starts: the same year with an earlier month, or the
+// same month with an earlier day. A blank month or day can't be earlier.
+function endsBeforeStart(f) {
+  const [y, ey] = [Number(f.year) || 0, Number(f.end_year) || 0]
+  if (ey !== y) return ey < y
+  if (!f.month || !f.end_month || f.end_month !== f.month) return Boolean(f.month && f.end_month && f.end_month < f.month)
+  return Boolean(f.day && f.end_day && f.end_day < f.day)
+}
+
+// A date (era, year, month, day) in the form's own fields, or in its end_*
+// fields when `prefix` is 'end_'. The era only changes how the year is typed.
+function DateFields({ legend, prefix = '', form, set, cal }) {
+  const year = Number(form[`${prefix}year`]) || 0
+  const month = form[`${prefix}month`]
+  const { eraIndex, eraYear } = toEraYear(year, cal)
+  const monthInfo = cal.months[(month ?? 0) - 1]
+  return (
+    <fieldset className="dm-form-row chronicle-date-fields">
+      {legend && <legend>{legend}</legend>}
+      {cal.eras.length > 0 && (
+        <label>
+          Era
+          <select
+            value={eraIndex}
+            onChange={(e) => set({ [`${prefix}year`]: fromEraYear(Number(e.target.value), eraYear, cal) })}
+          >
+            {cal.eras.map((era, i) => (
+              <option key={i} value={i}>
+                {era.name || era.abbr}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <label>
+        Year
+        <input
+          type="number"
+          value={eraYear}
+          onChange={(e) => set({ [`${prefix}year`]: fromEraYear(eraIndex, e.target.value, cal) })}
+          required
+        />
+      </label>
+      <label>
+        Month
+        {cal.months.length > 0 ? (
+          <select
+            value={month ?? ''}
+            onChange={(e) => set({ [`${prefix}month`]: numberOrNull(e.target.value), [`${prefix}day`]: null })}
+          >
+            <option value="">(none)</option>
+            {cal.months.map((m, i) => (
+              <option key={i} value={i + 1}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <input
+            type="number"
+            min={1}
+            value={month ?? ''}
+            onChange={(e) => set({ [`${prefix}month`]: numberOrNull(e.target.value) })}
+          />
+        )}
+      </label>
+      <label>
+        Day
+        <input
+          type="number"
+          min={1}
+          max={monthInfo?.days}
+          value={form[`${prefix}day`] ?? ''}
+          disabled={!month}
+          onChange={(e) => set({ [`${prefix}day`]: numberOrNull(e.target.value) })}
+        />
+      </label>
+    </fieldset>
+  )
+}
+
+// One event or age. An event is a point on the line; an age is a stretch of
+// time with a start and an end that the Chronicle can collapse to one entry or
+// expand to what happened inside it. Both have a summary and can link to
+// entries. Links are rewritten wholesale on save - there are only ever a
+// handful per event.
 export default function EventEditor({ event, entries, worldId, calendar, branches, campaigns, onSaved, onCancel }) {
   const cal = normalizeCalendar(calendar)
-  const [form, setForm] = useState(() => ({ ...emptyEvent, ...event }))
+  const [form, setForm] = useState(() => {
+    const start = { ...emptyEvent, ...event }
+    // A new age begins as a single year, ready to stretch.
+    return start.kind === 'age' && start.end_year == null ? { ...start, end_year: start.year } : start
+  })
   const [linked, setLinked] = useState(entries ?? [])
   const [picking, setPicking] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
-  const { eraIndex, eraYear } = toEraYear(Number(form.year) || 0, cal)
 
   const set = (patch) => setForm((f) => ({ ...f, ...patch }))
-  const month = cal.months[(form.month ?? 0) - 1]
+  const age = form.kind === 'age'
 
   async function handleSubmit(e) {
     e.preventDefault()
+    if (age && endsBeforeStart(form)) {
+      setError('The age ends before it starts.')
+      return
+    }
     setSaving(true)
     setError(null)
     const payload = {
       world_id: worldId,
       kind: form.kind,
       title: form.title.trim(),
-      summary: form.kind === 'event' ? form.summary || null : null,
+      summary: form.summary || null,
       year: Number(form.year) || 0,
       month: numberOrNull(form.month),
       day: form.month ? numberOrNull(form.day) : null,
+      end_year: age ? Number(form.end_year) || 0 : null,
+      end_month: age ? numberOrNull(form.end_month) : null,
+      end_day: age && form.end_month ? numberOrNull(form.end_day) : null,
       branch_id: form.branch_id || null,
       tags: form.tags ?? [],
       campaign_id: form.campaign_id || null,
@@ -62,7 +158,7 @@ export default function EventEditor({ event, entries, worldId, calendar, branche
       return
     }
     const { error: clearError } = await supabase.from('chronicle_event_entries').delete().eq('event_id', data.id)
-    const rows = form.kind === 'event' ? linked.map((entry) => ({ event_id: data.id, entry_id: entry.id })) : []
+    const rows = linked.map((entry) => ({ event_id: data.id, entry_id: entry.id }))
     const { error: linkError } = rows.length
       ? await supabase.from('chronicle_event_entries').insert(rows)
       : { error: null }
@@ -79,9 +175,12 @@ export default function EventEditor({ event, entries, worldId, calendar, branche
       <div className="dm-form-row">
         <label>
           Kind
-          <select value={form.kind} onChange={(e) => set({ kind: e.target.value })}>
+          <select
+            value={form.kind}
+            onChange={(e) => set({ kind: e.target.value, end_year: form.end_year ?? form.year })}
+          >
             <option value="event">Event</option>
-            <option value="date">Date marker</option>
+            <option value="age">Age (a span of time)</option>
           </select>
         </label>
         <label>
@@ -90,58 +189,8 @@ export default function EventEditor({ event, entries, worldId, calendar, branche
         </label>
       </div>
 
-      <div className="dm-form-row">
-        {cal.eras.length > 0 && (
-          <label>
-            Era
-            <select
-              value={eraIndex}
-              onChange={(e) => set({ year: fromEraYear(Number(e.target.value), eraYear, cal) })}
-            >
-              {cal.eras.map((era, i) => (
-                <option key={i} value={i}>
-                  {era.name || era.abbr}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <label>
-          Year
-          <input
-            type="number"
-            value={eraYear}
-            onChange={(e) => set({ year: fromEraYear(eraIndex, e.target.value, cal) })}
-            required
-          />
-        </label>
-        <label>
-          Month
-          {cal.months.length > 0 ? (
-            <select value={form.month ?? ''} onChange={(e) => set({ month: numberOrNull(e.target.value), day: null })}>
-              <option value="">(none)</option>
-              {cal.months.map((m, i) => (
-                <option key={i} value={i + 1}>
-                  {m.name}
-                </option>
-              ))}
-            </select>
-          ) : (
-            <input type="number" min={1} value={form.month ?? ''} onChange={(e) => set({ month: numberOrNull(e.target.value) })} />
-          )}
-        </label>
-        <label>
-          Day
-          <input
-            type="number"
-            min={1}
-            max={month?.days}
-            value={form.day ?? ''}
-            disabled={!form.month}
-            onChange={(e) => set({ day: numberOrNull(e.target.value) })}
-          />
-        </label>
-      </div>
+      <DateFields legend={age ? 'Starts' : 'Date'} form={form} set={set} cal={cal} />
+      {age && <DateFields legend="Ends" prefix="end_" form={form} set={set} cal={cal} />}
 
       <div className="dm-form-row">
         <label>
@@ -181,51 +230,47 @@ export default function EventEditor({ event, entries, worldId, calendar, branche
         <TagGroupPicker value={form.tags} onChange={(tags) => set({ tags })} showRequired={false} />
       </fieldset>
 
-      {form.kind === 'event' && (
-        <>
-          {/* Not a <label>: a tap anywhere in it would click the editor's Format toggle. */}
-          <div className="dm-form-field">
-            <span>What happened</span>
-            <RichTextEditor key={form.id ?? 'new'} content={form.summary ?? ''} onChange={(summary) => set({ summary })} />
-          </div>
+      {/* Not a <label>: a tap anywhere in it would click the editor's Format toggle. */}
+      <div className="dm-form-field">
+        <span>What happened</span>
+        <RichTextEditor key={form.id ?? 'new'} content={form.summary ?? ''} onChange={(summary) => set({ summary })} />
+      </div>
 
-          <fieldset className="tag-checklist chronicle-rows">
-            <legend>Linked entries</legend>
-            {linked.length > 0 && (
-              <ul className="dm-list">
-                {linked.map((entry) => (
-                  <li key={entry.id}>
-                    <span>{entry.title}</span>
-                    <div className="dm-list-actions">
-                      <button
-                        type="button"
-                        className="secondary"
-                        onClick={() => setLinked((l) => l.filter((x) => x.id !== entry.id))}
-                      >
-                        Unlink
-                      </button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {picking ? (
-              <EntryPicker
-                campaignId={form.campaign_id}
-                onSelect={(entry) => {
-                  setLinked((l) => (l.some((x) => x.id === entry.id) ? l : [...l, entry]))
-                  setPicking(false)
-                }}
-                onCancel={() => setPicking(false)}
-              />
-            ) : (
-              <button type="button" className="secondary" onClick={() => setPicking(true)}>
-                + Link an entry
-              </button>
-            )}
-          </fieldset>
-        </>
-      )}
+      <fieldset className="tag-checklist chronicle-rows">
+        <legend>Linked entries</legend>
+        {linked.length > 0 && (
+          <ul className="dm-list">
+            {linked.map((entry) => (
+              <li key={entry.id}>
+                <span>{entry.title}</span>
+                <div className="dm-list-actions">
+                  <button
+                    type="button"
+                    className="secondary"
+                    onClick={() => setLinked((l) => l.filter((x) => x.id !== entry.id))}
+                  >
+                    Unlink
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {picking ? (
+          <EntryPicker
+            campaignId={form.campaign_id}
+            onSelect={(entry) => {
+              setLinked((l) => (l.some((x) => x.id === entry.id) ? l : [...l, entry]))
+              setPicking(false)
+            }}
+            onCancel={() => setPicking(false)}
+          />
+        ) : (
+          <button type="button" className="secondary" onClick={() => setPicking(true)}>
+            + Link an entry
+          </button>
+        )}
+      </fieldset>
 
       {error && <p className="status-message error">{error}</p>}
       <div className="dm-form-actions">

@@ -22,7 +22,7 @@ function slugify(name) {
 }
 
 // Timelines: a world's eras. Each lists the maps the world page offers for it
-// (in order: the first is where it opens, the rest are tabs) and the
+// (in order: the first is where it opens) and the
 // campaigns played in it (picking one of those campaigns on the world page
 // narrows the timeline picker to its timelines).
 export default function TimelineManager({ timelines, campaigns, worlds, onChange }) {
@@ -111,8 +111,9 @@ export default function TimelineManager({ timelines, campaigns, worlds, onChange
     <div className="dm-panel">
       <h2>Timelines</h2>
       <p className="map-edit-hint">
-        A world's eras. The world page offers a timeline's maps as tabs, opening on the first.
-        Picking a campaign there narrows the timelines to the ones it's played in.
+        A world's eras. The world page opens a timeline on its first map; the others are
+        reached through linked regions. Picking a campaign there narrows the timelines to the
+        ones it's played in.
       </p>
       <form onSubmit={handleSubmit} className="dm-form">
         <label>

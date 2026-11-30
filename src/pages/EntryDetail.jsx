@@ -7,7 +7,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { tagLabel } from '../lib/tagLabels'
 import { useTags } from '../contexts/TagContext'
 import { typeTagValue } from '../lib/tags'
-import { formatDate, sortEvents } from '../lib/chronicle'
+import { formatDateRange, sortEvents } from '../lib/chronicle'
 import { useCampaignContext } from '../contexts/CampaignContext'
 import { loadEntrySecret } from '../lib/entrySecrets'
 
@@ -151,7 +151,7 @@ export default function EntryDetail() {
             {chronicle.map((ev) => (
               <li key={ev.id}>
                 <span className="dm-list-meta chronicle-list-date">
-                  {formatDate(ev, worlds.find((w) => w.id === ev.world_id)?.calendar)}
+                  {formatDateRange(ev, worlds.find((w) => w.id === ev.world_id)?.calendar)}
                 </span>
                 <Link to={`/chronicle?event=${ev.id}`}>{ev.title}</Link>
               </li>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { supabase } from '../../../lib/supabaseClient'
-import { branchProblems, compareDates, formatDate, sortEvents } from '../../../lib/chronicle'
+import { branchProblems, compareDates, formatDateRange, sortEvents } from '../../../lib/chronicle'
 
 export const emptyBranch = {
   id: null,
@@ -117,7 +117,7 @@ export default function BranchEditor({ branch, events, branches, campaigns, worl
     onSaved(data)
   }
 
-  const label = (ev) => `${formatDate(ev, calendar)}: ${ev.title}`
+  const label = (ev) => `${formatDateRange(ev, calendar)}: ${ev.title}`
 
   return (
     <form className="dm-form chronicle-branch-form" onSubmit={handleSubmit}>

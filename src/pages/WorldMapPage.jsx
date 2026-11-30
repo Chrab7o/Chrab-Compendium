@@ -89,8 +89,9 @@ export default function WorldMapPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [effectiveCampaignId, activeTimeline?.id, timelineId, worldTimelines.length])
 
-  // The maps on offer: the timeline's, in its order (the first is where it
-  // opens), or every map in the world by name when no timeline is picked.
+  // The page opens on the timeline's first map, or the world's first map by
+  // name when no timeline is picked. There's no map switcher: other maps are
+  // reached through regions linked to them.
   const mapsById = new Map(maps.map((m) => [m.id, m]))
   const timelineMaps = activeTimeline
     ? (activeTimeline.map_ids ?? []).map((id) => mapsById.get(id)).filter(Boolean)
@@ -221,21 +222,6 @@ export default function WorldMapPage() {
             </>
           )}
         </p>
-      )}
-
-      {offeredMaps.length > 1 && (
-        <nav className="character-hub-tabs world-map-tabs" aria-label="Maps">
-          {offeredMaps.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              className={m.id === mapId ? 'active' : ''}
-              onClick={() => setMapId(m.id)}
-            >
-              {m.name}
-            </button>
-          ))}
-        </nav>
       )}
 
       {activeMap && (

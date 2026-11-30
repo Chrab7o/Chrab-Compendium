@@ -1,22 +1,20 @@
 import { useLayoutEffect, useRef } from 'react'
-import { formatDate, formatYear } from '../../lib/chronicle'
+import { formatDate, formatDateRange, formatYear } from '../../lib/chronicle'
 
 // Titles are clipped to the room the layout leaves beside each node; the
 // full title is in the panel, the node's tooltip and its aria-label. Room is
 // in px, turned into characters at the title font's rough average width.
 const TITLE_CHAR_PX = 9.5
 
-// Where a node's title and date sit, and the shape of a date marker.
+// Where a node's title and date sit.
 const LABELS = {
   vertical: {
     title: { x: 18, y: -2, textAnchor: 'start' },
     date: { x: 16, y: 14, textAnchor: 'start' },
-    mark: { x1: -10, x2: 10, y1: 0, y2: 0 },
   },
   horizontal: {
     title: { x: 0, y: -16, textAnchor: 'middle' },
     date: { x: 0, y: 26, textAnchor: 'middle' },
-    mark: { x1: 0, x2: 0, y1: -10, y2: 10 },
   },
 }
 
@@ -24,10 +22,22 @@ function clip(text, max) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text
 }
 
+// Where an age's expand/collapse button sits, beside its node.
+const TOGGLE_AT = { x: -28, y: 0 }
+
+// What an entry's date reads as under it: an age shows its range, and the
+// closing item of an expanded age just its end.
+function dateLabel(event, part, calendar) {
+  if (part === 'end') return formatDate({ year: event.end_year, month: event.end_month, day: event.end_day }, calendar)
+  return formatDateRange(event, calendar)
+}
+
 // Paints a layout from layoutChronicle (lib/chronicle.js): canon down the
 // middle (or across it, horizontal), each branch on its own lane curving off
 // at its split and back at its rejoin. The layout decides every coordinate.
-export default function ChronicleView({ layout, calendar, branches, selectedId, onSelect }) {
+// An age is a rounded block with a button that expands it into a bracketed
+// stretch of the line (onToggleAge) or collapses it back to one entry.
+export default function ChronicleView({ layout, calendar, branches, selectedId, onSelect, onToggleAge }) {
   const branchById = new Map(branches.map((b) => [b.id, b]))
   const vertical = layout.orientation === 'vertical'
   const labels = LABELS[layout.orientation]
@@ -64,7 +74,7 @@ export default function ChronicleView({ layout, calendar, branches, selectedId, 
       >
         <line className="chronicle-axis" {...layout.axis} />
         {layout.ticks.map((t) => (
-          <g key={`${t.year}-${t.x}-${t.y}`} className="chronicle-tick" transform={`translate(${t.x} ${t.y})`}>
+          <g key={`${t.year}-${t.x}-${t.y}`} className={t.node ? 'chronicle-tick is-entry' : 'chronicle-tick'} transform={`translate(${t.x} ${t.y})`}>
             {vertical ? (
               <>
                 <line x1={-5} x2={5} y1={0} y2={0} />
@@ -106,12 +116,19 @@ export default function ChronicleView({ layout, calendar, branches, selectedId, 
           </path>
         ))}
 
-        {layout.nodes.map(({ event, x, y, muted, room }) => {
+        {layout.spans.map((span) => (
+          <line key={span.id} className="chronicle-age-span" x1={span.x1} y1={span.y1} x2={span.x2} y2={span.y2} />
+        ))}
+
+        {layout.nodes.map(({ event, x, y, muted, room, part, expanded }) => {
+          const age = event.kind === 'age'
+          const title = part === 'end' ? `End of ${event.title}` : event.title
+          const date = dateLabel(event, part, calendar)
           const branch = event.branch_id ? branchById.get(event.branch_id) : null
           const selected = event.id === selectedId
           const classes = [
             'chronicle-node',
-            event.kind === 'date' ? 'is-date' : 'is-event',
+            age ? 'is-age' : 'is-event',
             muted && 'is-muted',
             selected && 'is-selected',
             event.visibility === 'dm' && 'is-dm',
@@ -120,28 +137,61 @@ export default function ChronicleView({ layout, calendar, branches, selectedId, 
             .join(' ')
           return (
             <g
-              key={event.id}
+              key={`${event.id}-${part ?? 'one'}`}
               className={classes}
               transform={`translate(${x} ${y})`}
               role="button"
               tabIndex={0}
               aria-pressed={selected}
-              aria-label={`${event.title}, ${formatDate(event, calendar)}`}
+              aria-label={`${title}, ${date}`}
               onClick={() => onSelect(event.id)}
               onKeyDown={(e) => keySelect(e, event.id)}
             >
-              {event.kind === 'date' ? (
-                <line className="chronicle-date-mark" {...labels.mark} />
+              {age ? (
+                <rect
+                  className="chronicle-age-mark"
+                  x={-11}
+                  y={-7}
+                  width={22}
+                  height={14}
+                  rx={4}
+                  style={branch?.color ? { stroke: branch.color } : undefined}
+                />
               ) : (
                 <circle r={selected ? 9 : 7} style={branch?.color ? { stroke: branch.color } : undefined} />
               )}
-              <title>{event.title}</title>
+              <title>{title}</title>
               <text className="chronicle-node-title" {...labels.title}>
-                {clip(event.title, Math.max(8, Math.floor(room / TITLE_CHAR_PX)))}
+                {clip(title, Math.max(8, Math.floor(room / TITLE_CHAR_PX)))}
               </text>
               <text className="chronicle-node-date" {...labels.date}>
-                {formatDate(event, calendar)}
+                {date}
               </text>
+              {age && (
+                <g
+                  className="chronicle-age-toggle"
+                  transform={`translate(${TOGGLE_AT.x} ${TOGGLE_AT.y})`}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={Boolean(expanded)}
+                  aria-label={`${expanded ? 'Collapse' : 'Expand'} ${event.title}`}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onToggleAge(event.id)
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      onToggleAge(event.id)
+                    }
+                  }}
+                >
+                  <title>{expanded ? 'Collapse this age' : 'Expand this age'}</title>
+                  <circle r={9} />
+                  <path d={expanded ? 'M -4 -2 L 0 2 L 4 -2' : 'M -2 -4 L 2 0 L -2 4'} />
+                </g>
+              )}
             </g>
           )
         })}

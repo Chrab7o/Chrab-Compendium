@@ -7,6 +7,7 @@ import {
   eventTags,
   filterEvents,
   formatDate,
+  formatDateRange,
   fromEraYear,
   layoutChronicle,
   SCALE,
@@ -204,4 +205,54 @@ test('layout: to scale leaves evenly spread dates unbroken', () => {
   const { placed, shownBranches } = filterEvents(events, [])
   const layout = layoutChronicle({ placed, branches: [], shownBranches, calendar, spacing: 'scale' })
   assert.equal(layout.breaks.length, 0)
+})
+
+const age = (patch = {}) => ev({ kind: 'age', year: 100, end_year: 200, ...patch })
+
+test('ages: written as a range', () => {
+  assert.equal(formatDateRange(age({ month: 1, end_month: 2, end_day: 5 }), calendar), 'Thaw 100 AC – 5 Frostfall, 200 AC')
+  assert.equal(formatDateRange(ev({ year: 7 }), calendar), '7 AC')
+})
+
+test('ages: collapsed hides what falls inside on its own line, expanded shows it between a start and an end', () => {
+  const a = age()
+  const before = ev({ year: 50 })
+  const inside = ev({ year: 150 })
+  const lastYear = ev({ year: 200, month: 2 })
+  const after = ev({ year: 201 })
+  const events = [before, a, inside, lastYear, after]
+
+  const shut = filterEvents(events, []).placed
+  assert.deepEqual(shut.map((p) => p.event.id), [before.id, a.id, after.id])
+  assert.equal(shut[1].expanded, false)
+
+  const open = filterEvents(events, [], { expandedAgeIds: new Set([a.id]) }).placed
+  assert.equal(open.length, 6)
+  assert.deepEqual(open.filter((p) => p.event.id === a.id).map((p) => p.part), ['start', 'end'])
+  const { nodes } = layoutChronicle({ placed: open, branches: [], shownBranches: new Set(), calendar })
+  assert.deepEqual(
+    nodes.map((n) => [n.event.id, n.part]),
+    [[before.id, null], [a.id, 'start'], [inside.id, null], [lastYear.id, null], [a.id, 'end'], [after.id, null]],
+    'a blank end month closes the age after its last year'
+  )
+})
+
+test('ages: the event a branch splits at stays visible inside a collapsed age', () => {
+  const a = age()
+  const fork = ev({ year: 150 })
+  const hidden = ev({ year: 160 })
+  const branch = br({ fork_event_id: fork.id })
+  const { placed } = filterEvents([a, fork, hidden], [branch])
+  assert.deepEqual(placed.map((p) => p.event.id), [a.id, fork.id])
+})
+
+test('layout: every entry has its year on the axis, and an expanded age is bracketed', () => {
+  const a = age()
+  const events = [ev({ year: 5 }), ev({ year: 5 }), a]
+  const { placed, shownBranches } = filterEvents(events, [], { expandedAgeIds: new Set([a.id]) })
+  const layout = layoutChronicle({ placed, branches: [], shownBranches, calendar })
+  assert.equal(layout.ticks.length, layout.nodes.length, 'same-year entries each get a tick')
+  assert.deepEqual(layout.ticks.map((t) => t.year), [5, 5, 100, 200])
+  assert.equal(layout.spans.length, 1)
+  assert.ok(layout.spans[0].y2 > layout.spans[0].y1)
 })

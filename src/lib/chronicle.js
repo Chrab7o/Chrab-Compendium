@@ -97,6 +97,37 @@ export function formatDate(event, calendar) {
   return event.day ? `${event.day} ${month}, ${year}` : `${month} ${year}`
 }
 
+// --- Ages -------------------------------------------------------------------
+
+// An age is an event with an end date (end_year/end_month/end_day) as well as
+// a start: a stretch of time the page can collapse to one entry or expand to
+// show what happened inside it. Its start is the row's own year/month/day.
+export const isAge = (event) => event?.kind === 'age' && event.end_year != null
+
+// "100 AC - 340 AC" for an age; the plain date for anything else.
+export function formatDateRange(event, calendar) {
+  if (!isAge(event)) return formatDate(event, calendar)
+  const end = formatDate({ year: event.end_year, month: event.end_month, day: event.end_day }, calendar)
+  return `${formatDate(event, calendar)} – ${end}`
+}
+
+const dayKey = (e) => [e.year, e.month ?? 0, e.day ?? 0]
+function compareDays(a, b) {
+  const [ka, kb] = [dayKey(a), dayKey(b)]
+  for (let i = 0; i < 3; i++) if (ka[i] !== kb[i]) return ka[i] - kb[i]
+  return 0
+}
+
+// An age ends at the end of its last year/month when those are left blank, so
+// "340 AC" still holds an event in the seventh month of 340.
+const BIG = Number.MAX_SAFE_INTEGER
+const endDay = (age) => ({ year: age.end_year, month: age.end_month ?? BIG, day: age.end_day ?? BIG })
+
+// Is `event` dated inside `age` (start and end both included)?
+export function withinAge(age, event) {
+  return isAge(age) && compareDays(event, age) >= 0 && compareDays(event, endDay(age)) <= 0
+}
+
 // Missing month/day sort first in their year: "484 AC" is the start of it.
 export function compareDates(a, b) {
   return (
@@ -169,7 +200,16 @@ export function shownBranchIds(branches, { campaignId = '', hiddenBranchIds = ne
 // What the page places: events on shown lines and in the campaign. The region
 // filter doesn't drop an event a shown branch forks or rejoins at - the
 // branch needs it to hang from - it marks it muted instead.
-export function filterEvents(events, branches, { campaignId = '', regionSelections = {}, entriesByEvent = new Map(), ...lineFilters } = {}) {
+//
+// Ages: an expanded age (its id in `expandedAgeIds`) is placed twice, as its
+// start and its end (`part`), with what happened inside it between. A
+// collapsed one is placed once, and the events on its own line that fall
+// inside it are left out - except one a shown branch splits or rejoins at.
+export function filterEvents(
+  events,
+  branches,
+  { campaignId = '', regionSelections = {}, entriesByEvent = new Map(), expandedAgeIds = new Set(), ...lineFilters } = {}
+) {
   const shown = shownBranchIds(branches, { campaignId, ...lineFilters })
   const anchors = new Set()
   for (const b of branches) {
@@ -183,10 +223,26 @@ export function filterEvents(events, branches, { campaignId = '', regionSelectio
     if (event.branch_id && !shown.has(event.branch_id)) continue
     if (!inCampaign(event, campaignId)) continue
     const matches = !filtering || matchesTagQuery(eventTags(event, entriesByEvent.get(event.id)), regionSelections)
-    if (matches) result.push({ event, muted: false })
-    else if (anchors.has(event.id)) result.push({ event, muted: true })
+    if (matches || anchors.has(event.id)) {
+      const muted = !matches
+      if (!isAge(event)) result.push({ event, muted })
+      else if (expandedAgeIds.has(event.id)) {
+        result.push({ event, muted, part: 'start', expanded: true }, { event, muted, part: 'end', expanded: true })
+      } else result.push({ event, muted, expanded: false })
+    }
   }
-  return { placed: result, shownBranches: shown }
+
+  const collapsed = result.filter((p) => p.expanded === false).map((p) => p.event)
+  const placed = collapsed.length
+    ? result.filter(
+        (p) =>
+          anchors.has(p.event.id) ||
+          !collapsed.some(
+            (age) => age.id !== p.event.id && (age.branch_id ?? null) === (p.event.branch_id ?? null) && withinAge(age, p.event)
+          )
+      )
+    : result
+  return { placed, shownBranches: shown }
 }
 
 // --- Validation -------------------------------------------------------------
@@ -331,23 +387,35 @@ export function layoutChronicle({ placed, branches, shownBranches, calendar, spa
   const vertical = orientation === 'vertical'
   const L = LAYOUT[vertical ? 'vertical' : 'horizontal']
   const pt = (t, k) => (vertical ? [k, t] : [t, k])
-  const sorted = [...placed].sort((a, b) => compareDates(a.event, b.event))
+  // Where an item sits in time: an age's end item is dated at its end, with a
+  // blank month or day meaning the last of the year or month.
+  const { months } = normalizeCalendar(calendar)
+  const dateOf = (p) => {
+    if (p.part !== 'end') return p.event
+    const month = p.event.end_month ?? (months.length || 12)
+    return { ...p.event, year: p.event.end_year, month, day: p.event.end_day ?? months[month - 1]?.days ?? 30 }
+  }
+  const sorted = [...placed].sort(
+    (a, b) => compareDays(dateOf(a), dateOf(b)) || (a.part === 'end') - (b.part === 'end') || compareDates(a.event, b.event)
+  )
   const n = sorted.length
   const toScale = spacing === 'scale' && n > 1
 
   // Position along time.
   const tOf = new Map()
   let length
-  const values = sorted.map((p) => dateValue(p.event, calendar))
+  const values = sorted.map((p) => dateValue(dateOf(p), calendar))
   let scaled = null
   if (toScale) {
     scaled = scalePositions(values, Math.max(L.minScale, n * L.step), L.padStart)
     length = scaled.ts[n - 1] + L.padStart
-    sorted.forEach((p, i) => tOf.set(p.event.id, scaled.ts[i]))
+    sorted.forEach((p, i) => tOf.set(p, scaled.ts[i]))
   } else {
     length = Math.max(1, n) * L.step + 2 * L.padStart - L.step
-    sorted.forEach((p, i) => tOf.set(p.event.id, L.padStart + i * L.step))
+    sorted.forEach((p, i) => tOf.set(p, L.padStart + i * L.step))
   }
+  // A branch splits or rejoins at an event (an age's start, if it is one).
+  const anchorT = new Map(sorted.filter((p) => p.part !== 'end').map((p) => [p.event.id, tOf.get(p)]))
   const endT = length - L.padStart / 3
 
   // Branch extents, parents first so a sub-branch can hang off its parent's lane.
@@ -355,10 +423,10 @@ export function layoutChronicle({ placed, branches, shownBranches, calendar, spa
   const lineBranches = branches
     .filter((b) => shownBranches.has(b.id))
     .map((b) => {
-      const own = sorted.filter((p) => p.event.branch_id === b.id).map((p) => tOf.get(p.event.id))
-      let start = b.fork_event_id && tOf.has(b.fork_event_id) ? tOf.get(b.fork_event_id) : null
+      const own = sorted.filter((p) => p.event.branch_id === b.id).map((p) => tOf.get(p))
+      let start = b.fork_event_id && anchorT.has(b.fork_event_id) ? anchorT.get(b.fork_event_id) : null
       if (start === null && own.length) start = Math.min(...own) - L.step / 2
-      const end = b.rejoin_event_id && tOf.has(b.rejoin_event_id) ? tOf.get(b.rejoin_event_id) : Infinity
+      const end = b.rejoin_event_id && anchorT.has(b.rejoin_event_id) ? anchorT.get(b.rejoin_event_id) : Infinity
       return { branch: b, start, end, depth: branchDepth(b, byId) }
     })
     .filter((l) => l.start !== null)
@@ -418,40 +486,51 @@ export function layoutChronicle({ placed, branches, shownBranches, calendar, spa
 
   const nodes = sorted.map((p) => {
     const cross = crossOf(p.event.branch_id || null)
-    const [x, y] = pt(tOf.get(p.event.id), cross)
+    const [x, y] = pt(tOf.get(p), cross)
     // Room for the title: vertical, up to the next lane on the right (or the
-    // edge); horizontal, one step either side.
-    const room = vertical ? (cross === base + after * laneGap ? crossSize - cross : laneGap) - 28 : L.step - 10
-    return { event: p.event, muted: p.muted, x, y, room }
+    // edge); horizontal, one step either side. Vertical keeps a margin on the
+    // left of each lane for an age's expand button and span.
+    const room = vertical ? (cross === base + after * laneGap ? crossSize - cross : laneGap) - 40 : L.step - 10
+    return { event: p.event, muted: p.muted, part: p.part ?? null, expanded: p.expanded ?? null, x, y, room, year: dateOf(p).year, t: tOf.get(p) }
   })
+
+  // An expanded age is bracketed from its start to its end, just beside its line.
+  const spanOffset = vertical ? -16 : 16
+  const spans = nodes
+    .filter((nd) => nd.part === 'start')
+    .map((nd) => {
+      const end = nodes.find((o) => o.part === 'end' && o.event.id === nd.event.id)
+      const cross = crossOf(nd.event.branch_id || null) + spanOffset
+      const [x1, y1] = pt(nd.t, cross)
+      const [x2, y2] = pt(end.t, cross)
+      return { id: nd.event.id, x1, y1, x2, y2 }
+    })
 
   // Year ticks along an axis: under the drawing when horizontal, down its
   // left side when vertical.
   const axisCross = vertical ? L.axis : crossSize - L.crossAfter / 3
-  let tickTs
+  // Every entry gets its year on the axis, so it's there beside the date
+  // written under the entry. To scale also marks round years between them,
+  // wherever there is room.
+  const room = vertical ? 28 : 90
+  const tickTs = nodes.map((nd) => ({ year: nd.year, t: nd.t, node: true }))
   if (toScale) {
     // Each unbroken stretch picks its own round step; a tick crowding the
-    // one before it is dropped.
-    const room = vertical ? 28 : 90
-    tickTs = []
+    // one before it, or an entry's, is dropped.
+    const round = []
     for (const seg of scaled.segments) {
       for (const year of scaleTicks(seg.min, seg.max, seg.length, vertical ? 60 : 120)) {
         const t = scaled.at(year)
-        const last = tickTs[tickTs.length - 1]
-        if (t !== null && (!last || t - last.t >= room)) tickTs.push({ year, t })
+        const last = round[round.length - 1]
+        if (t !== null && (!last || t - last.t >= room) && tickTs.every((k) => Math.abs(k.t - t) >= room)) round.push({ year, t })
       }
     }
-  } else {
-    tickTs = []
-    let lastYear = null
-    for (const p of sorted) {
-      if (p.event.year !== lastYear) tickTs.push({ year: p.event.year, t: tOf.get(p.event.id) })
-      lastYear = p.event.year
-    }
+    tickTs.push(...round)
+    tickTs.sort((a, b) => a.t - b.t)
   }
-  const ticks = tickTs.map(({ year, t }) => {
+  const ticks = tickTs.map(({ year, t, node }) => {
     const [x, y] = pt(t, axisCross)
-    return { year, x, y }
+    return { year, x, y, node: Boolean(node) }
   })
   const [ax1, ay1] = pt(0, axisCross)
   const [ax2, ay2] = pt(length, axisCross)
@@ -463,6 +542,7 @@ export function layoutChronicle({ placed, branches, shownBranches, calendar, spa
     height,
     axis: { x1: ax1, y1: ay1, x2: ax2, y2: ay2 },
     nodes,
+    spans,
     lines,
     ticks,
     // Stretches of time cut out "to scale": where canon runs dotted, where
