@@ -65,6 +65,9 @@ function InvalidateOnResize({ width, height, focusRef, isRepositioningRef }) {
 
 const FLY_DURATION_MS = 500
 
+// The share of the image's width/height the view may pan past each edge.
+const PAN_MARGIN = 0.15
+
 // Pans/zooms to a region's bounds when it becomes the selected one, whether
 // that selection came from clicking the shape itself or the side dropdown -
 // the only thing that should trigger an animated fly; resizes just re-fit
@@ -139,6 +142,15 @@ export default function MapViewer({
   // width/height change, not on every render (a new array literal here
   // would otherwise look like a fresh dependency each time).
   const bounds = useMemo(() => [[0, 0], [height, width]], [height, width])
+  // How far the view may pan: the image plus a margin (a share of each side)
+  // so that zoomed in, the edges - and a pin or region on one - can be
+  // brought away from the border. Limited to exactly the image, the view
+  // stops with the edge flush against the border and can't go further.
+  const panBounds = useMemo(() => {
+    const padY = height * PAN_MARGIN
+    const padX = width * PAN_MARGIN
+    return [[-padY, -padX], [height + padY, width + padX]]
+  }, [height, width])
   const tiles = map?.tiles && map.tiles.image === map.image_path ? map.tiles : null
   const viewportRef = useRef(null)
   const [boxSize, setBoxSize] = useState(null)
@@ -231,8 +243,8 @@ export default function MapViewer({
         <MapContainer
           crs={L.CRS.Simple}
           bounds={bounds}
-          maxBounds={bounds}
-          maxBoundsViscosity={0.8}
+          maxBounds={panBounds}
+          maxBoundsViscosity={0.5}
           minZoom={tiles ? tiles.minZoom : -4}
           maxZoom={tiles ? tiles.maxZoom + 2 : undefined}
           zoomSnap={0.25}
