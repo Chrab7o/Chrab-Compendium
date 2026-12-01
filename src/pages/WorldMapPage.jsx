@@ -7,7 +7,7 @@ import { useMapRegions } from '../hooks/useMapRegions'
 import { useCampaignContext } from '../contexts/CampaignContext'
 import { getWorldHeroImageUrl } from '../lib/worldStorage'
 import MapWithRegions from '../components/MapWithRegions'
-import CampaignHome, { CampaignHomeCards } from '../components/CampaignHome'
+import CampaignQuickLinks from '../components/CampaignHome'
 import { useCampaignHomes } from '../hooks/useCampaignHomes'
 
 export default function WorldMapPage() {
@@ -57,11 +57,12 @@ export default function WorldMapPage() {
   const worldCampaigns = world ? campaigns.filter((c) => c.world_id === world.id) : []
   const effectiveCampaignId = worldCampaigns.some((c) => c.id === campaignId) ? campaignId : ''
 
-  // Each campaign's home page: an entry tagged home-page. The picked
-  // campaign's shows in full above the map; with no campaign picked, every
-  // campaign that has one gets a card to jump into it.
+  // Entries tagged home-page show as quick links under the map: the picked
+  // campaign's, or every campaign's when none is picked.
   const campaignHomes = useCampaignHomes(worldCampaigns)
-  const activeHome = effectiveCampaignId ? campaignHomes.get(effectiveCampaignId) : null
+  const linkCampaigns = effectiveCampaignId
+    ? worldCampaigns.filter((c) => c.id === effectiveCampaignId)
+    : worldCampaigns
 
   const { maps, loading: mapsLoading } = useMaps({ worldId: world?.id })
 
@@ -189,16 +190,6 @@ export default function WorldMapPage() {
         </div>
       )}
 
-      {activeHome && <CampaignHome key={activeHome.id} entry={activeHome} />}
-
-      {!effectiveCampaignId && campaignHomes.size > 0 && (
-        <CampaignHomeCards
-          campaigns={worldCampaigns.filter((c) => campaignHomes.has(c.id))}
-          homes={campaignHomes}
-          onPick={setCampaignId}
-        />
-      )}
-
       {!mapsLoading && maps.length === 0 && (
         <p className="status-message">No maps have been added for this world yet.</p>
       )}
@@ -227,6 +218,8 @@ export default function WorldMapPage() {
       {activeMap && (
         <MapWithRegions key={activeMap.id} map={activeMap} onNavigateToMap={setMapId} />
       )}
+
+      <CampaignQuickLinks campaigns={linkCampaigns} homes={campaignHomes} />
 
       <p className="home-guidance">
         <Link to="/">&larr; Back to Worlds</Link>

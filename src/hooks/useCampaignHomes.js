@@ -8,8 +8,8 @@ import { campaignTagValue } from '../lib/tags'
 // campaign_home_tag migration.
 export const HOME_PAGE_TAG = 'home-page'
 
-// Home-page entries for the given campaigns, as a Map of campaign id -> entry.
-// If a campaign has more than one, the most recently updated wins. RLS
+// Home-page entries for the given campaigns, as a Map of campaign id -> entries
+// (most recently updated first). RLS
 // already hides DM-only entries from players, so a DM-only home page simply
 // doesn't show for them.
 export function useCampaignHomes(campaigns) {
@@ -32,10 +32,10 @@ export function useCampaignHomes(campaigns) {
         if (cancelled) return
         const found = new Map()
         for (const id of key.split(',')) {
-          const entry = (data ?? []).find(
+          const entries = (data ?? []).filter(
             (e) => e.campaign_id === id || (e.tags ?? []).includes(campaignTagValue(id))
           )
-          if (entry) found.set(id, entry)
+          if (entries.length) found.set(id, entries)
         }
         setHomes(found)
       })
