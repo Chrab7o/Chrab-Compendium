@@ -1,0 +1,865 @@
+{
+  "id": "germanic",
+  "label": "Germanic",
+  "kind": "region",
+  "note": "Vicenia's western and eastern realms. High and Low German, Alemannic and Saxon: von and vom names, trades, -s patronymics, and places fused from a root and a place word (Eichberg, Schwarzenburg, Wolfshausen), with invented names like Karlau and Zellitz.",
+  "lower": [
+    "von",
+    "vom",
+    "zu",
+    "zum",
+    "der"
+  ],
+  "parts": {
+    "j": [
+      "",
+      "",
+      "en"
+    ],
+    "mod": [
+      {
+        "t": "Schwarz",
+        "m": "black"
+      },
+      {
+        "t": "Weiß",
+        "m": "white"
+      },
+      {
+        "t": "Rot",
+        "m": "red"
+      },
+      {
+        "t": "Grün",
+        "m": "green"
+      },
+      {
+        "t": "Alt",
+        "m": "old"
+      },
+      {
+        "t": "Neu",
+        "m": "new"
+      },
+      {
+        "t": "Hoch",
+        "m": "high"
+      },
+      {
+        "t": "Nieder",
+        "m": "low"
+      },
+      {
+        "t": "Ober",
+        "m": "upper"
+      },
+      {
+        "t": "Unter",
+        "m": "lower"
+      },
+      {
+        "t": "Mittel",
+        "m": "middle"
+      },
+      {
+        "t": "Gold",
+        "m": "golden"
+      },
+      {
+        "t": "Silber",
+        "m": "silver"
+      },
+      {
+        "t": "Salz",
+        "m": "salt"
+      },
+      {
+        "t": "Eisen",
+        "m": "iron"
+      },
+      {
+        "t": "König",
+        "m": "king's"
+      },
+      {
+        "t": "Heilig",
+        "m": "holy"
+      },
+      {
+        "t": "Tief",
+        "m": "deep"
+      },
+      {
+        "t": "Still",
+        "m": "still"
+      },
+      {
+        "t": "Mühl",
+        "m": "mill"
+      },
+      {
+        "t": "Eich",
+        "m": "oak"
+      },
+      {
+        "t": "Birk",
+        "m": "birch"
+      },
+      {
+        "t": "Buch",
+        "m": "beech"
+      },
+      {
+        "t": "Tann",
+        "m": "fir"
+      },
+      {
+        "t": "Falken",
+        "m": "falcon"
+      },
+      {
+        "t": "Bären",
+        "m": "bear"
+      },
+      {
+        "t": "Wolfs",
+        "m": "wolf"
+      },
+      {
+        "t": "Nebel",
+        "m": "mist"
+      }
+    ],
+    "nA": [
+      "Ahr",
+      "Bran",
+      "Dor",
+      "Eber",
+      "Falk",
+      "Gran",
+      "Hal",
+      "Karl",
+      "Lin",
+      "Mer",
+      "Nor",
+      "Rau",
+      "Stein",
+      "Thur",
+      "Wer",
+      "Zell"
+    ],
+    "nB": [
+      "au",
+      "berg",
+      "burg",
+      "heim",
+      "dorf",
+      "stedt",
+      "tal",
+      "wald",
+      "ingen",
+      "bach",
+      "sen",
+      "itz",
+      "feld",
+      "rode",
+      "furt",
+      "hagen"
+    ],
+    "gM": [
+      "Albrecht",
+      "Berthold",
+      "Dietrich",
+      "Eberhard",
+      "Friedrich",
+      "Gerhard",
+      "Gottfried",
+      "Heinrich",
+      "Hartmut",
+      "Ludwig",
+      "Konrad",
+      "Lothar",
+      "Ortwin",
+      "Otto",
+      "Rainer",
+      "Siegfried",
+      "Ulrich",
+      "Walther",
+      "Wolfram",
+      "Wilhelm",
+      "Jakob",
+      "Kaspar",
+      "Anselm",
+      "Burkhard",
+      "Dieter",
+      "Erwin",
+      "Falk",
+      "Günther",
+      "Hagen",
+      "Jörg",
+      "Klaus",
+      "Leopold",
+      "Manfred",
+      "Norbert",
+      "Reinhard",
+      "Sebastian",
+      "Tilman",
+      "Werner",
+      "Egon",
+      "Volker"
+    ],
+    "gF": [
+      "Adelheid",
+      "Agnes",
+      "Brigitte",
+      "Berta",
+      "Christa",
+      "Dorothea",
+      "Elisabeth",
+      "Elsbeth",
+      "Frieda",
+      "Gertrud",
+      "Gisela",
+      "Hedwig",
+      "Hilda",
+      "Irmgard",
+      "Johanna",
+      "Kunigunde",
+      "Lena",
+      "Liesel",
+      "Margarete",
+      "Mechthild",
+      "Ottilie",
+      "Renate",
+      "Sabine",
+      "Sigrid",
+      "Tilda",
+      "Ursula",
+      "Walburga",
+      "Wilhelmine",
+      "Anneliese",
+      "Edda",
+      "Greta",
+      "Hanne",
+      "Ilse",
+      "Kathrin",
+      "Lotte",
+      "Marta",
+      "Rosamund",
+      "Trude",
+      "Gudrun",
+      "Heike"
+    ],
+    "lowNoun": [
+      "Berg",
+      "Bach",
+      "Wald",
+      "Stein",
+      "Brunnen",
+      "Hof",
+      "Acker",
+      "Moor",
+      "Tal",
+      "Hain",
+      "Brück",
+      "Teich",
+      "Anger",
+      "Forst"
+    ],
+    "trade": [
+      "Müller",
+      "Schmidt",
+      "Becker",
+      "Fischer",
+      "Weber",
+      "Wagner",
+      "Schneider",
+      "Zimmermann",
+      "Schäfer",
+      "Meier",
+      "Koch",
+      "Bauer",
+      "Jäger",
+      "Krüger",
+      "Schulz",
+      "Förster",
+      "Richter",
+      "Fuhrmann",
+      "Böttcher",
+      "Gerber",
+      "Maurer",
+      "Schuster",
+      "Seiler",
+      "Wirth",
+      "Kramer"
+    ],
+    "city": [
+      "burg",
+      "stadt"
+    ],
+    "town": [
+      "heim",
+      {
+        "t": "hof",
+        "m": "manor"
+      }
+    ],
+    "village": [
+      "dorf",
+      "hausen",
+      "weiler",
+      "stetten",
+      "rode"
+    ],
+    "camp": [
+      "lager",
+      "feld"
+    ],
+    "hold": [
+      "burg",
+      "feste"
+    ],
+    "tower": [
+      "turm",
+      "warte"
+    ],
+    "hall": [
+      "halle",
+      "saal"
+    ],
+    "ruin": [
+      "ruine",
+      {
+        "t": "wüstung",
+        "m": "abandoned settlement"
+      }
+    ],
+    "market": [
+      "markt",
+      "waage"
+    ],
+    "port": [
+      "hafen",
+      "furt"
+    ],
+    "grave": [
+      "grab",
+      "friedhof"
+    ],
+    "mine": [
+      "grube",
+      "zeche"
+    ],
+    "wood": [
+      "wald",
+      "forst"
+    ],
+    "lake": [
+      "see",
+      "weiher"
+    ],
+    "river": [
+      "fluss",
+      "strom"
+    ],
+    "peak": [
+      "berg",
+      "horn"
+    ],
+    "pass": [
+      "pass",
+      "joch"
+    ],
+    "marsh": [
+      "moor",
+      "ried"
+    ],
+    "sand": [
+      "sand",
+      "düne"
+    ],
+    "shore": [
+      "strand",
+      "küste"
+    ],
+    "isle": [
+      "werder",
+      "insel"
+    ],
+    "plain": [
+      "feld",
+      "heide"
+    ],
+    "road": [
+      "weg",
+      "pfad"
+    ],
+    "cave": [
+      "höhle",
+      "grotte"
+    ],
+    "deep": [
+      "tiefe",
+      "schlund"
+    ],
+    "vault": [
+      "gewölbe",
+      "kammer"
+    ],
+    "grove": [
+      "hain",
+      "lohe"
+    ],
+    "gate": [
+      "tor",
+      "pforte"
+    ],
+    "rift": [
+      "kluft",
+      "spalte"
+    ],
+    "realm": [
+      "reich",
+      "krone"
+    ],
+    "land": [
+      "land",
+      "gau"
+    ],
+    "march": [
+      "mark",
+      "grenze"
+    ],
+    "pre": [
+      {
+        "t": "Eich",
+        "m": "oak"
+      },
+      {
+        "t": "Birk",
+        "m": "birch"
+      },
+      {
+        "t": "Weiden",
+        "m": "willow"
+      },
+      {
+        "t": "Erlen",
+        "m": "alder"
+      },
+      {
+        "t": "Buchen",
+        "m": "beech"
+      },
+      {
+        "t": "Hasel",
+        "m": "hazel"
+      },
+      {
+        "t": "Ried",
+        "m": "reed"
+      },
+      {
+        "t": "Moos",
+        "m": "moss"
+      },
+      {
+        "t": "Lehm",
+        "m": "clay"
+      },
+      {
+        "t": "Sand",
+        "m": "sand"
+      },
+      {
+        "t": "Stein",
+        "m": "stone"
+      },
+      {
+        "t": "Mühlen",
+        "m": "mill"
+      },
+      {
+        "t": "Fuchs",
+        "m": "fox"
+      },
+      {
+        "t": "Hirsch",
+        "m": "stag"
+      },
+      {
+        "t": "Wolfs",
+        "m": "wolf"
+      },
+      {
+        "t": "Raben",
+        "m": "raven"
+      },
+      {
+        "t": "Schwan",
+        "m": "swan"
+      },
+      {
+        "t": "Schaf",
+        "m": "sheep"
+      },
+      {
+        "t": "Schwarz",
+        "m": "black"
+      },
+      {
+        "t": "Weiß",
+        "m": "white"
+      },
+      {
+        "t": "Rot",
+        "m": "red"
+      },
+      {
+        "t": "Grün",
+        "m": "green"
+      },
+      {
+        "t": "Alt",
+        "m": "old"
+      },
+      {
+        "t": "Neu",
+        "m": "new"
+      },
+      {
+        "t": "Hoch",
+        "m": "high"
+      },
+      {
+        "t": "Gold",
+        "m": "gold"
+      },
+      {
+        "t": "Silber",
+        "m": "silver"
+      },
+      {
+        "t": "Salz",
+        "m": "salt"
+      },
+      {
+        "t": "Eisen",
+        "m": "iron"
+      },
+      {
+        "t": "Linden",
+        "m": "linden"
+      },
+      {
+        "t": "Tannen",
+        "m": "fir"
+      },
+      {
+        "t": "Fichten",
+        "m": "spruce"
+      },
+      {
+        "t": "Königs",
+        "m": "king's"
+      },
+      {
+        "t": "Bären",
+        "m": "bear"
+      },
+      {
+        "t": "Adler",
+        "m": "eagle"
+      },
+      {
+        "t": "Falken",
+        "m": "falcon"
+      },
+      {
+        "t": "Lauter",
+        "m": "clear"
+      },
+      {
+        "t": "Rosen",
+        "m": "rose"
+      }
+    ],
+    "end": [
+      {
+        "t": "berg",
+        "m": "hill"
+      },
+      {
+        "t": "bach",
+        "m": "brook"
+      },
+      {
+        "t": "burg",
+        "m": "castle"
+      },
+      {
+        "t": "heim",
+        "m": "home"
+      },
+      {
+        "t": "hausen",
+        "m": "houses"
+      },
+      {
+        "t": "dorf",
+        "m": "village"
+      },
+      {
+        "t": "stein",
+        "m": "stone"
+      },
+      {
+        "t": "feld",
+        "m": "field"
+      },
+      {
+        "t": "wald",
+        "m": "wood"
+      },
+      {
+        "t": "tal",
+        "m": "valley"
+      },
+      {
+        "t": "au",
+        "m": "river meadow"
+      },
+      {
+        "t": "brück",
+        "m": "bridge"
+      },
+      {
+        "t": "furt",
+        "m": "ford"
+      },
+      {
+        "t": "see",
+        "m": "lake"
+      },
+      {
+        "t": "born",
+        "m": "spring"
+      },
+      {
+        "t": "stadt",
+        "m": "town"
+      },
+      {
+        "t": "kirch",
+        "m": "church"
+      },
+      {
+        "t": "hagen",
+        "m": "enclosure"
+      },
+      {
+        "t": "rode",
+        "m": "clearing"
+      },
+      {
+        "t": "stedt",
+        "m": "place"
+      },
+      {
+        "t": "leben",
+        "m": "heirloom"
+      },
+      {
+        "t": "bruch",
+        "m": "marsh"
+      },
+      {
+        "t": "moor",
+        "m": "moor"
+      },
+      {
+        "t": "horn",
+        "m": "peak"
+      },
+      {
+        "t": "mark",
+        "m": "border land"
+      },
+      {
+        "t": "weiler",
+        "m": "hamlet"
+      },
+      {
+        "t": "ingen",
+        "m": "folk of"
+      },
+      {
+        "t": "hof",
+        "m": "manor"
+      },
+      {
+        "t": "mund",
+        "m": "river mouth"
+      },
+      {
+        "t": "tor",
+        "m": "gate"
+      }
+    ]
+  },
+  "generators": {
+    "village": {
+      "label": "Village",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "pre",
+            "end"
+          ],
+          "weight": 60
+        },
+        {
+          "seq": [
+            "pre",
+            "village"
+          ],
+          "weight": 11
+        },
+        {
+          "seq": [
+            "lit:Sankt ",
+            "person"
+          ],
+          "weight": 10
+        }
+      ]
+    },
+    "surM": {
+      "label": "Family name (masc.)",
+      "group": "People",
+      "branches": [
+        {
+          "seq": [
+            "lit:von ",
+            "nA",
+            "nB"
+          ],
+          "weight": 20
+        },
+        {
+          "seq": [
+            "lit:vom ",
+            "lowNoun"
+          ],
+          "weight": 20
+        },
+        {
+          "seq": [
+            "trade"
+          ],
+          "weight": 30
+        },
+        {
+          "seq": [
+            "gM",
+            "lit:s"
+          ],
+          "weight": 15
+        },
+        {
+          "seq": [
+            "lit:von ",
+            "mod",
+            "j",
+            "village"
+          ],
+          "weight": 15
+        }
+      ]
+    },
+    "city": {
+      "label": "City",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "pre",
+            "end"
+          ],
+          "weight": 45
+        },
+        {
+          "seq": [
+            "pre",
+            "city"
+          ],
+          "weight": 12
+        },
+        {
+          "seq": [
+            "mod",
+            "j",
+            "city"
+          ],
+          "weight": 7
+        }
+      ]
+    },
+    "town": {
+      "label": "Town",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "pre",
+            "end"
+          ],
+          "weight": 65
+        },
+        {
+          "seq": [
+            "pre",
+            "town"
+          ],
+          "weight": 7
+        },
+        {
+          "seq": [
+            "mod",
+            "j",
+            "town"
+          ],
+          "weight": 5
+        }
+      ]
+    },
+    "hamlet": {
+      "label": "Hamlet",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "pre",
+            "end"
+          ],
+          "weight": 60
+        },
+        {
+          "seq": [
+            "pre",
+            "village"
+          ],
+          "weight": 11
+        },
+        {
+          "seq": [
+            "lit:Sankt ",
+            "person"
+          ],
+          "weight": 10
+        }
+      ]
+    }
+  }
+}
