@@ -1190,7 +1190,7 @@ function buildActivityData(item, activity, effectRefs, index, ids = {}, automati
   }
   const minutes = String(activity.durationMinutes ?? '').trim()
   if (minutes === 'perm') common.duration = { units: 'perm', concentration: false, override: true }
-  else if (Number(minutes) > 0) common.duration = { value: String(Number(minutes)), units: 'minute', concentration: false, override: true }
+  else if (Number(minutes) > 0) common.duration = { value: String(Number(minutes)), units: 'minute', concentration: activity.concentration === true, override: true }
   if (activity.aura) Object.assign(common, buildAura(activity.aura, ids))
   if (activity.otherKey && ids[activity.otherKey] && activity.otherKey !== activity.key) common.otherActivityId = ids[activity.otherKey]
   if (activity.overTime) {
