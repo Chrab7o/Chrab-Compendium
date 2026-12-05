@@ -1,0 +1,669 @@
+{
+  "id": "petran",
+  "label": "Petran",
+  "kind": "region",
+  "note": "Petras Archipelago. Hawaiian in style: soft open syllables built from five vowels and a handful of consonants (h k l m n p w), places named for the sea, sky and growing things and fused from a root and a place word (Waikai \"water sea\", Hokupali, Kaihonu), and given names of two or three bright syllables (Kalani, Leilani, Makoa). Family names are single fused words. Spelled for reading, without the okina or kahako.",
+  "parts": {
+    "j": [
+      ""
+    ],
+    "mod": [
+      {
+        "t": "Kai",
+        "m": "sea"
+      },
+      {
+        "t": "Wai",
+        "m": "water"
+      },
+      {
+        "t": "Hoku",
+        "m": "star"
+      },
+      {
+        "t": "Lani",
+        "m": "sky"
+      },
+      {
+        "t": "Ula",
+        "m": "red"
+      },
+      {
+        "t": "Uli",
+        "m": "dark"
+      },
+      {
+        "t": "Kea",
+        "m": "white"
+      },
+      {
+        "t": "Nui",
+        "m": "great"
+      },
+      {
+        "t": "Iki",
+        "m": "little"
+      },
+      {
+        "t": "Nalu",
+        "m": "wave"
+      },
+      {
+        "t": "Manu",
+        "m": "bird"
+      },
+      {
+        "t": "Honu",
+        "m": "turtle"
+      },
+      {
+        "t": "Niu",
+        "m": "coconut"
+      },
+      {
+        "t": "Pua",
+        "m": "flower"
+      },
+      {
+        "t": "Kalo",
+        "m": "taro"
+      },
+      {
+        "t": "Ahi",
+        "m": "fire"
+      },
+      {
+        "t": "Lau",
+        "m": "leaf"
+      },
+      {
+        "t": "Mahina",
+        "m": "moon"
+      },
+      {
+        "t": "Makani",
+        "m": "wind"
+      },
+      {
+        "t": "Moana",
+        "m": "ocean"
+      },
+      {
+        "t": "Nani",
+        "m": "lovely"
+      },
+      {
+        "t": "Hau",
+        "m": "dew"
+      },
+      {
+        "t": "Ola",
+        "m": "life"
+      },
+      {
+        "t": "Mele",
+        "m": "song"
+      },
+      {
+        "t": "Lehua",
+        "m": "blossom"
+      },
+      {
+        "t": "Mano",
+        "m": "shark"
+      },
+      {
+        "t": "Pono",
+        "m": "just"
+      },
+      {
+        "t": "Kela",
+        "m": "far"
+      }
+    ],
+    "nA": [
+      "Ka",
+      "Ha",
+      "Ma",
+      "Ko",
+      "Pa",
+      "Wai",
+      "La",
+      "Ke",
+      "Ni",
+      "Hi"
+    ],
+    "nB": [
+      "lua",
+      "kai",
+      "hana",
+      "pali",
+      "mea",
+      "lani",
+      "wale",
+      "kele",
+      "nui",
+      "pono"
+    ],
+    "gM": [
+      "Kai",
+      "Keanu",
+      "Makoa",
+      "Kekoa",
+      "Kainoa",
+      "Koa",
+      "Nalu",
+      "Kalani",
+      "Ikaika",
+      "Kimo",
+      "Kanoa",
+      "Akamu",
+      "Lono",
+      "Kane",
+      "Keoni",
+      "Malakai",
+      "Pono",
+      "Haoa",
+      "Kamaka",
+      "Palani",
+      "Alapai",
+      "Kaleo",
+      "Kawika",
+      "Keola",
+      "Kaimana",
+      "Lokahi",
+      "Kahiau",
+      "Nainoa",
+      "Kapono",
+      "Makana",
+      "Kahiwa",
+      "Hoku",
+      "Kauwila",
+      "Noa",
+      "Kaulana",
+      "Keawe",
+      "Kiele",
+      "Mahi",
+      "Akoni",
+      "Lanakila"
+    ],
+    "gF": [
+      "Leilani",
+      "Malia",
+      "Kailani",
+      "Noelani",
+      "Mele",
+      "Nalani",
+      "Lani",
+      "Keala",
+      "Pua",
+      "Alana",
+      "Kalea",
+      "Nani",
+      "Iolana",
+      "Maile",
+      "Lehua",
+      "Kaila",
+      "Mahina",
+      "Hoku",
+      "Ipo",
+      "Ululani",
+      "Kamea",
+      "Lilinoe",
+      "Moana",
+      "Naia",
+      "Haunani",
+      "Kapua",
+      "Leimomi",
+      "Melia",
+      "Kaiulani",
+      "Keikilani",
+      "Liliha",
+      "Puanani",
+      "Kealoha",
+      "Kanani",
+      "Ailani",
+      "Iwalani",
+      "Healani",
+      "Kiana",
+      "Luana",
+      "Namaka"
+    ],
+    "clan": [
+      "Kahale",
+      "Kealoha",
+      "Kamakana",
+      "Akana",
+      "Kalama",
+      "Nakoa",
+      "Keawe",
+      "Makana",
+      "Kaleikini",
+      "Kahananui",
+      "Kaapana",
+      "Kamaka",
+      "Kanahele",
+      "Kauhane",
+      "Keliihoomalu",
+      "Kapaona",
+      "Kekumu",
+      "Mahoe",
+      "Naone",
+      "Pahia",
+      "Kaiwi",
+      "Kanoho",
+      "Kahaiali",
+      "Lono",
+      "Peleke",
+      "Waiolama"
+    ],
+    "city": [
+      {
+        "t": "kulana",
+        "m": "city"
+      }
+    ],
+    "town": [
+      {
+        "t": "kahua",
+        "m": "town"
+      }
+    ],
+    "village": [
+      {
+        "t": "kauhale",
+        "m": "village"
+      }
+    ],
+    "camp": [
+      {
+        "t": "kahua",
+        "m": "camp"
+      }
+    ],
+    "hold": [
+      {
+        "t": "pa",
+        "m": "fort"
+      }
+    ],
+    "tower": [
+      {
+        "t": "kiai",
+        "m": "watchtower"
+      }
+    ],
+    "hall": [
+      {
+        "t": "halau",
+        "m": "hall"
+      },
+      {
+        "t": "hale",
+        "m": "hall"
+      }
+    ],
+    "ruin": [
+      {
+        "t": "neoneo",
+        "m": "ruin"
+      }
+    ],
+    "market": [
+      {
+        "t": "makeke",
+        "m": "market"
+      },
+      {
+        "t": "kuai",
+        "m": "market"
+      }
+    ],
+    "port": [
+      {
+        "t": "awa",
+        "m": "harbor"
+      }
+    ],
+    "grave": [
+      {
+        "t": "ilina",
+        "m": "grave"
+      }
+    ],
+    "mine": [
+      {
+        "t": "eli",
+        "m": "mine"
+      }
+    ],
+    "wood": [
+      {
+        "t": "nahele",
+        "m": "wood"
+      }
+    ],
+    "lake": [
+      {
+        "t": "loko",
+        "m": "lake"
+      },
+      {
+        "t": "wai",
+        "m": "lake"
+      }
+    ],
+    "river": [
+      {
+        "t": "kahawai",
+        "m": "river"
+      },
+      {
+        "t": "wai",
+        "m": "river"
+      }
+    ],
+    "peak": [
+      {
+        "t": "mauna",
+        "m": "mountain"
+      },
+      {
+        "t": "puu",
+        "m": "peak"
+      }
+    ],
+    "pass": [
+      {
+        "t": "awawa",
+        "m": "pass"
+      },
+      {
+        "t": "ala",
+        "m": "pass"
+      }
+    ],
+    "marsh": [
+      {
+        "t": "loi",
+        "m": "marsh"
+      }
+    ],
+    "sand": [
+      {
+        "t": "one",
+        "m": "sands"
+      }
+    ],
+    "shore": [
+      {
+        "t": "kaha",
+        "m": "shore"
+      },
+      {
+        "t": "kapa",
+        "m": "shore"
+      }
+    ],
+    "isle": [
+      {
+        "t": "moku",
+        "m": "isle"
+      }
+    ],
+    "plain": [
+      {
+        "t": "kula",
+        "m": "plain"
+      }
+    ],
+    "road": [
+      {
+        "t": "ala",
+        "m": "road"
+      }
+    ],
+    "cave": [
+      {
+        "t": "ana",
+        "m": "cave"
+      }
+    ],
+    "deep": [
+      {
+        "t": "hohonu",
+        "m": "deep"
+      }
+    ],
+    "vault": [
+      {
+        "t": "huna",
+        "m": "vault"
+      }
+    ],
+    "grove": [
+      {
+        "t": "ulu",
+        "m": "grove"
+      }
+    ],
+    "gate": [
+      {
+        "t": "puka",
+        "m": "gate"
+      }
+    ],
+    "rift": [
+      {
+        "t": "hae",
+        "m": "rift"
+      }
+    ],
+    "realm": [
+      {
+        "t": "aupuni",
+        "m": "realm"
+      }
+    ],
+    "land": [
+      {
+        "t": "aina",
+        "m": "land"
+      }
+    ],
+    "march": [
+      {
+        "t": "palena",
+        "m": "march"
+      }
+    ],
+    "feat": [
+      {
+        "t": "lua",
+        "m": "crater"
+      },
+      {
+        "t": "kai",
+        "m": "sea"
+      },
+      {
+        "t": "wai",
+        "m": "water"
+      },
+      {
+        "t": "lani",
+        "m": "sky"
+      },
+      {
+        "t": "pali",
+        "m": "cliff"
+      },
+      {
+        "t": "nalu",
+        "m": "wave"
+      },
+      {
+        "t": "hale",
+        "m": "house"
+      },
+      {
+        "t": "moku",
+        "m": "isle"
+      },
+      {
+        "t": "kula",
+        "m": "plain"
+      },
+      {
+        "t": "ana",
+        "m": "cave"
+      },
+      {
+        "t": "one",
+        "m": "sand"
+      },
+      {
+        "t": "loa",
+        "m": "long"
+      },
+      {
+        "t": "nui",
+        "m": "great"
+      },
+      {
+        "t": "hana",
+        "m": "bay"
+      },
+      {
+        "t": "kele",
+        "m": "mud"
+      },
+      {
+        "t": "lea",
+        "m": "joy"
+      },
+      {
+        "t": "maka",
+        "m": "eye"
+      },
+      {
+        "t": "hiki",
+        "m": "arrival"
+      },
+      {
+        "t": "kahi",
+        "m": "place"
+      },
+      {
+        "t": "lele",
+        "m": "leap"
+      }
+    ]
+  },
+  "generators": {
+    "surM": {
+      "label": "Family name (masc.)",
+      "group": "People",
+      "branches": [
+        {
+          "seq": [
+            "clan"
+          ],
+          "weight": 100
+        }
+      ]
+    },
+    "city": {
+      "label": "City",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "mod",
+            "feat"
+          ],
+          "weight": 65
+        },
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "city"
+          ],
+          "weight": 25
+        }
+      ]
+    },
+    "town": {
+      "label": "Town",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "mod",
+            "feat"
+          ],
+          "weight": 70
+        },
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "town"
+          ],
+          "weight": 20
+        }
+      ]
+    },
+    "village": {
+      "label": "Village",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "mod",
+            "feat"
+          ],
+          "weight": 70
+        },
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "village"
+          ],
+          "weight": 20
+        }
+      ]
+    },
+    "hamlet": {
+      "label": "Hamlet",
+      "group": "Settlements",
+      "branches": [
+        {
+          "seq": [
+            "mod",
+            "feat"
+          ],
+          "weight": 55
+        },
+        {
+          "seq": [
+            "mod",
+            "lit: ",
+            "village"
+          ],
+          "weight": 15
+        },
+        {
+          "seq": [
+            "person",
+            "lit:'s ",
+            "hamletWord"
+          ],
+          "weight": 15
+        }
+      ]
+    }
+  }
+}

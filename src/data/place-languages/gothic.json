@@ -1,0 +1,488 @@
+{
+  "id": "gothic",
+  "label": "Gothic",
+  "kind": "region",
+  "note": "The Hierophant's Dead Lands. Gothic in style: cold, ruined and devout, with places fused from a dark root and a bleak English place word (Ravenspire, Gravemoor, Blackminster, Ashenfell), now and then kept as two words (Black Fen). Given names are Victorian and Romantic (Lucian, Ophelia, Ambrose, Seraphine) and family names are moorland houses (Ravenscroft, Blackthorne, Grimshaw).",
+  "parts": {
+    "j": [
+      "",
+      "",
+      "",
+      " "
+    ],
+    "mod": [
+      {
+        "t": "Black",
+        "m": "black"
+      },
+      {
+        "t": "Raven",
+        "m": "raven"
+      },
+      {
+        "t": "Bone",
+        "m": "bone"
+      },
+      {
+        "t": "Ash",
+        "m": "ash"
+      },
+      {
+        "t": "Grim",
+        "m": "grim"
+      },
+      {
+        "t": "Wraith",
+        "m": "wraith"
+      },
+      {
+        "t": "Hollow",
+        "m": "hollow"
+      },
+      {
+        "t": "Pale",
+        "m": "pale"
+      },
+      {
+        "t": "Dusk",
+        "m": "dusk"
+      },
+      {
+        "t": "Mourn",
+        "m": "mourning"
+      },
+      {
+        "t": "Crypt",
+        "m": "crypt"
+      },
+      {
+        "t": "Thorn",
+        "m": "thorn"
+      },
+      {
+        "t": "Bleak",
+        "m": "bleak"
+      },
+      {
+        "t": "Cinder",
+        "m": "cinder"
+      },
+      {
+        "t": "Carrion",
+        "m": "carrion"
+      },
+      {
+        "t": "Ebon",
+        "m": "ebon"
+      },
+      {
+        "t": "Wither",
+        "m": "withered"
+      },
+      {
+        "t": "Vesper",
+        "m": "evening"
+      },
+      {
+        "t": "Sable",
+        "m": "sable"
+      },
+      {
+        "t": "Gaunt",
+        "m": "gaunt"
+      },
+      {
+        "t": "Gloom",
+        "m": "gloom"
+      },
+      {
+        "t": "Night",
+        "m": "night"
+      },
+      {
+        "t": "Blood",
+        "m": "blood"
+      },
+      {
+        "t": "Dread",
+        "m": "dread"
+      },
+      {
+        "t": "Sorrow",
+        "m": "sorrow"
+      },
+      {
+        "t": "Rue",
+        "m": "sorrow"
+      },
+      {
+        "t": "Cold",
+        "m": "cold"
+      },
+      {
+        "t": "Grey",
+        "m": "grey"
+      },
+      {
+        "t": "Dire",
+        "m": "dire"
+      },
+      {
+        "t": "Hallow",
+        "m": "hallowed"
+      },
+      {
+        "t": "Shade",
+        "m": "shade"
+      },
+      {
+        "t": "Moth",
+        "m": "moth"
+      },
+      {
+        "t": "Weep",
+        "m": "weeping"
+      },
+      {
+        "t": "Rot",
+        "m": "rot"
+      },
+      {
+        "t": "Barrow",
+        "m": "barrow"
+      },
+      {
+        "t": "Candle",
+        "m": "candle"
+      },
+      {
+        "t": "Bell",
+        "m": "bell"
+      },
+      {
+        "t": "Lament",
+        "m": "lament"
+      },
+      {
+        "t": "Ghast",
+        "m": "ghastly"
+      },
+      {
+        "t": "Gall",
+        "m": "bitter"
+      }
+    ],
+    "nA": [
+      "Ravens",
+      "Graves",
+      "Black",
+      "Ash",
+      "Grim",
+      "Dun",
+      "Mor",
+      "Wrax",
+      "Crow",
+      "Hol"
+    ],
+    "nB": [
+      "moor",
+      "fell",
+      "wick",
+      "haugh",
+      "thorne",
+      "shaw",
+      "mere",
+      "croft",
+      "by",
+      "holme"
+    ],
+    "gM": [
+      "Lucian",
+      "Ambrose",
+      "Cassian",
+      "Dorian",
+      "Edmund",
+      "Alaric",
+      "Thaddeus",
+      "Silas",
+      "Sebastian",
+      "Barnabas",
+      "Octavian",
+      "Vincent",
+      "Valerian",
+      "Ignatius",
+      "Leopold",
+      "Lucius",
+      "Mortimer",
+      "Lazarus",
+      "Ezekiel",
+      "Roderick",
+      "Ulric",
+      "Casimir",
+      "Lysander",
+      "Aurelian",
+      "Emeric",
+      "Gideon",
+      "Malachi",
+      "Percival",
+      "Rupert",
+      "Tobias",
+      "Victor",
+      "Wilhelm",
+      "Anselm",
+      "Cornelius",
+      "Dmitri",
+      "Evander",
+      "Florian",
+      "Godric",
+      "Horatio",
+      "Julian"
+    ],
+    "gF": [
+      "Ophelia",
+      "Seraphine",
+      "Carmilla",
+      "Lenore",
+      "Morgana",
+      "Isolde",
+      "Valentina",
+      "Evangeline",
+      "Lilith",
+      "Cordelia",
+      "Annabel",
+      "Camille",
+      "Mirabel",
+      "Rosalind",
+      "Perdita",
+      "Thessaly",
+      "Ravenna",
+      "Octavia",
+      "Elspeth",
+      "Morwenna",
+      "Drusilla",
+      "Lucretia",
+      "Adelaide",
+      "Beatrix",
+      "Clarissa",
+      "Delphine",
+      "Eugenia",
+      "Fiona",
+      "Genevieve",
+      "Hester",
+      "Imogen",
+      "Josephine",
+      "Katarina",
+      "Lavinia",
+      "Millicent",
+      "Nerissa",
+      "Odette",
+      "Philomena",
+      "Rowena",
+      "Vesper"
+    ],
+    "clan": [
+      "Blackwood",
+      "Ravenscroft",
+      "Graves",
+      "Crowe",
+      "Thornwick",
+      "Ashgrove",
+      "Darkmoor",
+      "Nightingale",
+      "Hollowell",
+      "Wraxall",
+      "Vane",
+      "Morrow",
+      "Grimshaw",
+      "Blackthorne",
+      "Ashcombe",
+      "Dunmore",
+      "Marlowe",
+      "Whitlock",
+      "Harrowgate",
+      "Mortlake",
+      "Drearcliff",
+      "Sablethorn",
+      "Wintermere",
+      "Corbin",
+      "Bellamy",
+      "Cravenhall"
+    ],
+    "surPlace": [
+      "wood",
+      "moor",
+      "croft",
+      "wick",
+      "thorne",
+      "shaw",
+      "hollow",
+      "fell",
+      "grave",
+      "mere",
+      "holt",
+      "wraith"
+    ],
+    "city": [
+      "minster",
+      "burg",
+      "spire",
+      "haven"
+    ],
+    "town": [
+      "ton",
+      "wick",
+      "burg",
+      "fell"
+    ],
+    "village": [
+      "wick",
+      "hollow",
+      "thorpe",
+      "stead"
+    ],
+    "camp": [
+      "watch",
+      "hollow"
+    ],
+    "hold": [
+      "keep",
+      "bastion",
+      "citadel"
+    ],
+    "tower": [
+      "spire",
+      "belfry",
+      "tower"
+    ],
+    "hall": [
+      "hall",
+      "abbey"
+    ],
+    "ruin": [
+      "ruin",
+      "wreck"
+    ],
+    "market": [
+      "market",
+      "mart"
+    ],
+    "port": [
+      "haven",
+      "dock"
+    ],
+    "grave": [
+      "crypt",
+      "barrow",
+      "tomb",
+      "cairn"
+    ],
+    "mine": [
+      "pit",
+      "delve"
+    ],
+    "wood": [
+      "wood",
+      "holt",
+      "shaw"
+    ],
+    "lake": [
+      "mere",
+      "tarn"
+    ],
+    "river": [
+      "water",
+      "beck"
+    ],
+    "peak": [
+      "fell",
+      "crag",
+      "tor"
+    ],
+    "pass": [
+      "pass",
+      "gap"
+    ],
+    "marsh": [
+      "fen",
+      "mire",
+      "moor"
+    ],
+    "sand": [
+      "waste",
+      "dunes"
+    ],
+    "shore": [
+      "strand",
+      "shore"
+    ],
+    "isle": [
+      "isle",
+      "holm"
+    ],
+    "plain": [
+      "moor",
+      "heath"
+    ],
+    "road": [
+      "road",
+      "way"
+    ],
+    "cave": [
+      "cavern",
+      "grotto"
+    ],
+    "deep": [
+      "abyss",
+      "deep"
+    ],
+    "vault": [
+      "vault",
+      "ossuary"
+    ],
+    "grove": [
+      "grove",
+      "copse"
+    ],
+    "gate": [
+      "gate",
+      "lychgate"
+    ],
+    "rift": [
+      "rift",
+      "chasm"
+    ],
+    "realm": [
+      "realm",
+      "dominion"
+    ],
+    "land": [
+      "lands",
+      "reach"
+    ],
+    "march": [
+      "march",
+      "border"
+    ]
+  },
+  "generators": {
+    "surM": {
+      "label": "Family name (masc.)",
+      "group": "People",
+      "branches": [
+        {
+          "seq": [
+            "clan"
+          ],
+          "weight": 60
+        },
+        {
+          "seq": [
+            "mod",
+            "surPlace"
+          ],
+          "weight": 40
+        }
+      ]
+    }
+  }
+}
