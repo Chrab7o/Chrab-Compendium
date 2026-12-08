@@ -1,0 +1,32 @@
+<div class="chrab-importer">
+  <div class="form-group stacked">
+    <label>Map file (.chrabmap)</label>
+    <div class="form-fields">
+      <input type="file" name="mapFile" accept=".chrabmap,.json">
+    </div>
+    <p class="hint chrab-info"></p>
+  </div>
+
+  <div class="form-group">
+    <label>Scene name</label>
+    <div class="form-fields">
+      <input type="text" name="sceneName" placeholder="Taken from the map file">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Image upload folder</label>
+    <div class="form-fields">
+      <file-picker type="folder" name="path" value="{{path}}"></file-picker>
+    </div>
+    <p class="hint">Where the map image is saved, relative to your User Data folder.</p>
+  </div>
+
+  <div class="form-group">
+    <label>Padding</label>
+    <div class="form-fields">
+      <range-picker name="padding" value="{{padding}}" min="0" max="0.5" step="0.05"></range-picker>
+    </div>
+    <p class="hint">Empty margin around the map. Walls and lights are shifted to match.</p>
+  </div>
+</div>

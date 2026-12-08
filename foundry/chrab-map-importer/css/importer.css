@@ -1,0 +1,7 @@
+#chrab-map-importer .chrab-info {
+  min-height: 1.4em;
+}
+
+#chrab-map-importer .chrab-info.error {
+  color: var(--color-level-error, #c0392b);
+}
